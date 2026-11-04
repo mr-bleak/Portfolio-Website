@@ -35,7 +35,7 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <aside 
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 border-t border-slate-200/90 px-3 pt-1.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-xl"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 border-t border-slate-200/90 px-2 xs:px-3 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-xl"
       aria-label="Mobile Bottom Navigation"
     >
       <div className="flex items-center justify-around max-w-md mx-auto">
@@ -46,7 +46,7 @@ export const MobileBottomNav: React.FC = () => {
             <a
               key={item.id}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-all duration-200 active:scale-95 interactive-touch ${
+              className={`flex flex-col items-center justify-center py-1 px-2.5 xs:px-3 rounded-xl transition-all duration-200 active:scale-95 interactive-touch shrink-0 ${
                 isActive 
                   ? 'text-blue-600 bg-blue-50/90 font-semibold shadow-xs' 
                   : 'text-slate-500 hover:text-slate-800'
@@ -55,12 +55,12 @@ export const MobileBottomNav: React.FC = () => {
               aria-current={isActive ? 'page' : undefined}
             >
               <div className="relative">
-                <Icon className={`w-5 h-5 mb-0.5 transition-transform duration-200 ${isActive ? 'scale-110 text-blue-600' : ''}`} />
+                <Icon className={`w-4.5 h-4.5 xs:w-5 xs:h-5 mb-0.5 transition-transform duration-200 ${isActive ? 'scale-110 text-blue-600' : ''}`} />
                 {isActive && (
                   <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse-subtle" />
                 )}
               </div>
-              <span className="text-[11px] tracking-tight">{item.label}</span>
+              <span className="text-[10px] xs:text-[11px] tracking-tight leading-none mt-0.5">{item.label}</span>
             </a>
           );
         })}
