@@ -100,9 +100,9 @@ export const ServicesSection: React.FC = () => {
                     ========================================================== */}
                 <div className="service-card p-4 sm:p-6 lg:p-7 flex flex-col justify-between h-full relative">
                   
-                  {/* GPU Compositor-Accelerated Dark Theme Layer (0ms CPU Block) */}
+                  {/* GPU Compositor-Accelerated Dark Theme Layer (Exact 1.4s Transition) */}
                   <div 
-                    className="absolute inset-0 bg-gradient-to-br from-[#0c1222] via-[#090e1c] to-[#060a14] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700 ease-out pointer-events-none rounded-[1.2rem]"
+                    className="absolute inset-0 bg-gradient-to-br from-[#0c1222] via-[#090e1c] to-[#060a14] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-[1400ms] ease-out pointer-events-none rounded-[1.2rem]"
                     aria-hidden="true"
                   />
 
@@ -111,43 +111,43 @@ export const ServicesSection: React.FC = () => {
                     <div>
                       {/* Top Bar: Index & Domain Badge */}
                       <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
-                        <span className="font-mono text-xs font-bold text-blue-600 group-hover:text-cyan-400 tracking-wider transition-colors duration-300">
+                        <span className="font-mono text-xs font-bold text-blue-600 group-hover:text-cyan-400 tracking-wider transition-colors duration-[1400ms]">
                           [{service.index}]
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-blue-700 group-hover:bg-blue-950/80 group-hover:border-blue-400/40 group-hover:text-cyan-300 text-[10px] sm:text-xs font-medium font-mono transition-all duration-300">
+                        <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-blue-700 group-hover:bg-blue-950/80 group-hover:border-blue-400/40 group-hover:text-cyan-300 text-[10px] sm:text-xs font-medium font-mono transition-all duration-[1400ms]">
                           {service.badge}
                         </span>
                       </div>
 
                       {/* Icon & Title */}
                       <div className="flex items-start gap-3 sm:gap-3.5 mb-2.5">
-                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 group-hover:scale-105 transition-all duration-300">
-                          <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:scale-110" />
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 group-hover:scale-105 transition-all duration-[1400ms]">
+                          <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-[1400ms] group-hover:scale-110" />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-base sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-white tracking-tight transition-colors duration-300">
+                          <h3 className="text-base sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-white tracking-tight transition-colors duration-[1400ms]">
                             {service.title}
                           </h3>
-                          <p className="text-[11px] sm:text-xs text-slate-500 group-hover:text-cyan-300 font-medium truncate transition-colors duration-300">
+                          <p className="text-[11px] sm:text-xs text-slate-500 group-hover:text-cyan-300 font-medium truncate transition-colors duration-[1400ms]">
                             {service.domain}
                           </p>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className="text-slate-600 group-hover:text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5 transition-colors duration-300">
+                      <p className="text-slate-600 group-hover:text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5 transition-colors duration-[1400ms]">
                         {service.description}
                       </p>
                     </div>
 
                     {/* Key Highlights List */}
-                    <div className="pt-3 border-t border-slate-100 group-hover:border-slate-800/80 space-y-1.5 sm:space-y-2 transition-colors duration-300">
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 group-hover:text-cyan-400 uppercase tracking-wider block mb-1 font-mono transition-colors duration-300">
+                    <div className="pt-3 border-t border-slate-100 group-hover:border-slate-800/80 space-y-1.5 sm:space-y-2 transition-colors duration-[1400ms]">
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 group-hover:text-cyan-400 uppercase tracking-wider block mb-1 font-mono transition-colors duration-[1400ms]">
                         Key Highlights
                       </span>
                       {service.highlights.map((highlight, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-700 group-hover:text-slate-200 transition-colors duration-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 group-hover:text-cyan-400 shrink-0 mt-0.5 transition-colors duration-300" />
+                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-700 group-hover:text-slate-200 transition-colors duration-[1400ms]">
+                          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 group-hover:text-cyan-400 shrink-0 mt-0.5 transition-colors duration-[1400ms]" />
                           <span className="leading-tight sm:leading-normal">{highlight}</span>
                         </div>
                       ))}

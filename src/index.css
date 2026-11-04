@@ -186,13 +186,13 @@ body {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL UTILITY (Silky 2-Second Fade-In, Zero Lag)
+   SCROLL REVEAL UTILITY (Silky 1.4-Second Fade-In, Zero Lag)
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  transition: opacity 2s ease-out, 
-              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   backface-visibility: hidden;
 }
 
@@ -212,7 +212,7 @@ body {
 .delay-8 { transition-delay: 480ms; }
 
 /* ==========================================================================
-   WHAT I PROVIDE (SERVICES) LIGHTWEIGHT HOVER & SLOW GLITTER BURST
+   WHAT I PROVIDE (SERVICES) LIGHTWEIGHT HOVER & 1.4s GLITTER BURST
    ========================================================================== */
 
 /* Outer wrapper (overflow visible for particle burst) */
@@ -228,9 +228,9 @@ body {
   border: 1px solid rgba(226, 232, 240, 0.85);
   border-radius: 1.25rem;
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.4s ease-out,
-              box-shadow 0.4s ease-out,
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 1.4s ease-out,
+              box-shadow 1.4s ease-out,
+              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
@@ -244,7 +244,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Glitter & Sprinkles (Decreased Speed: 1.8s Graceful Float, Zero CPU Load)
+   Glitter & Sprinkles (1.4s Graceful Float, Zero CPU Load)
    -------------------------------------------------------------------------- */
 .sprinkles-burst-layer {
   position: absolute;
@@ -259,16 +259,16 @@ body {
   opacity: 0;
   transform: translate3d(0, 0, 0) scale(0);
   pointer-events: none;
-  transition: opacity 0.4s ease-out;
+  transition: opacity 1.4s ease-out;
 }
 
-/* On Card Hover: trigger slow, graceful 1.8s outward burst */
+/* On Card Hover: trigger graceful 1.4s outward burst */
 .service-card-wrapper:hover .glitter-particle,
 .service-card-wrapper:focus-within .glitter-particle {
   opacity: 0.95;
 }
 
-/* Gentle 1.8s Floating Outward Trajectories (Compositor Only) */
+/* Gentle 1.4s Floating Outward Trajectories (Compositor Only) */
 @keyframes burstTLStarSlow {
   0% { 
     transform: translate3d(0, 0, 0) scale(0) rotate(0deg); 
@@ -325,18 +325,18 @@ body {
   }
 }
 
-/* Decreased Speed: 1.8s Gentle Easing */
+/* Exact 1.4s Gentle Easing */
 .service-card-wrapper:hover .p-tl { 
-  animation: burstTLStarSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+  animation: burstTLStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
 }
 .service-card-wrapper:hover .p-tr { 
-  animation: burstTRStarSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+  animation: burstTRStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
 }
 .service-card-wrapper:hover .p-br { 
-  animation: burstBRStarSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+  animation: burstBRStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
 }
 .service-card-wrapper:hover .p-bl { 
-  animation: burstBLPillSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+  animation: burstBLPillSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
 }
 
 /* Beacon Pulse Animation */
