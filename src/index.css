@@ -3,11 +3,13 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg-primary: #0a0d14;
-  --surface-primary: #111522;
-  --surface-secondary: #181e30;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --surface-primary: #ffffff;
+  --surface-secondary: #f1f5f9;
+  --border-subtle: rgba(226, 232, 240, 0.85);
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #f1f5f9;
 }
 
 * {
@@ -25,7 +27,7 @@ html {
 
 body {
   background-color: var(--bg-primary);
-  color: #f1f5f9;
+  color: #1e293b;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
@@ -33,29 +35,62 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Subtle futuristic background cyber grid - composited via CSS, zero JS */
-.cyber-grid-bg {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+/* ==========================================================================
+   CUSTOM BLUE COLORED SCROLLBAR (Ultra-Smooth, Pill-Shaped, Elegant)
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
 }
 
-/* Glassmorphism Optimization Rule:
-   Strictly disable heavy backdrop-filter blur on mobile screens (< 768px) to prevent
-   GPU drops on Adreno/Mali mobile chips. Fall back to crisp high-opacity surfaces.
-*/
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.4);
+}
+
+/* ==========================================================================
+   LUXURY LIGHT AMBIENT BACKGROUND & MESH
+   ========================================================================== */
+.light-ambient-bg {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 90% 25%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 65%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* ==========================================================================
+   DESIGNER GLASSMORPHISM (Light & Mobile-Optimized)
+   ========================================================================== */
 .mobile-safe-glass {
-  background-color: rgba(17, 21, 34, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.03);
 }
 
 @media (min-width: 768px) {
   .mobile-safe-glass {
-    background-color: rgba(17, 21, 34, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 25px -4px rgba(15, 23, 42, 0.05);
   }
 }
 
@@ -71,19 +106,21 @@ body {
   touch-action: manipulation;
 }
 
-/* Magnetic / Glow Card Styles:
-   Hardware-accelerated radial highlight border using pure CSS pseudo-element.
-   Transitions strictly transform and opacity.
-*/
+/* ==========================================================================
+   DESIGNER GLOW CARD (Refined Light Mode with Blue Radial Highlight)
+   ========================================================================== */
 .glow-card {
   position: relative;
   overflow: hidden;
-  background-color: rgba(17, 21, 34, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateZ(0);
-  will-change: transform;
+  will-change: transform, box-shadow;
 }
 
 .glow-card::before {
@@ -91,42 +128,46 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.35), transparent 75%);
+  padding: 1.5px;
+  background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.4), transparent 70%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateZ(0);
   will-change: opacity;
 }
 
-/* Hover effects enabled exclusively on pointer devices */
 @media (hover: hover) and (pointer: fine) {
   .glow-card:hover {
-    transform: translate3d(0, -4px, 0);
-    border-color: rgba(56, 189, 248, 0.25);
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 20px 35px -10px rgba(37, 99, 245, 0.12), 0 8px 12px -5px rgba(15, 23, 42, 0.04);
   }
   .glow-card:hover::before {
     opacity: 1;
   }
 }
 
-/* Mobile Touch: Instant tactile response without expensive layout shifts */
 @media (hover: none) or (pointer: coarse) {
   .glow-card:active {
     transform: scale(0.985);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
 }
 
-/* Cyber Shimmer Sweep Button */
+/* ==========================================================================
+   DESIGNER SWEEP BUTTON (.cyber-btn)
+   ========================================================================== */
 .cyber-btn {
   position: relative;
   overflow: hidden;
   transform: translateZ(0);
-  will-change: transform;
+  will-change: transform, box-shadow;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cyber-btn::after {
@@ -139,26 +180,31 @@ body {
   background: linear-gradient(
     90deg, 
     transparent, 
-    rgba(255, 255, 255, 0.15), 
+    rgba(255, 255, 255, 0.3), 
     transparent
   );
   transform: translate3d(-100%, 0, 0);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cyber-btn:hover {
+    transform: translate3d(0, -1px, 0);
+  }
   .cyber-btn:hover::after {
     transform: translate3d(100%, 0, 0);
   }
 }
 
-/* Scroll Reveal Utility Classes (Zero Heavy JS, Composite-Only Animation) */
+/* ==========================================================================
+   SCROLL REVEAL UTILITY (Zero-Overhead Compositor Animation)
+   ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
   backface-visibility: hidden;
 }
@@ -169,27 +215,27 @@ body {
 }
 
 /* Micro Stagger Delays */
-.delay-1 { transition-delay: 60ms; }
-.delay-2 { transition-delay: 120ms; }
-.delay-3 { transition-delay: 180ms; }
-.delay-4 { transition-delay: 240ms; }
-.delay-5 { transition-delay: 300ms; }
-.delay-6 { transition-delay: 360ms; }
-.delay-7 { transition-delay: 420ms; }
-.delay-8 { transition-delay: 480ms; }
+.delay-1 { transition-delay: 50ms; }
+.delay-2 { transition-delay: 100ms; }
+.delay-3 { transition-delay: 150ms; }
+.delay-4 { transition-delay: 200ms; }
+.delay-5 { transition-delay: 250ms; }
+.delay-6 { transition-delay: 300ms; }
+.delay-7 { transition-delay: 350ms; }
+.delay-8 { transition-delay: 400ms; }
 
-/* Cyber Beacon Pulse (Compositor only) */
+/* Beacon Pulse Animation */
 @keyframes beaconPulse {
   0% {
     transform: scale(1);
     opacity: 0.8;
   }
   50% {
-    transform: scale(1.7);
+    transform: scale(1.8);
     opacity: 0;
   }
   100% {
-    transform: scale(1.7);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
@@ -200,18 +246,18 @@ body {
   will-change: transform, opacity;
 }
 
-/* Floating Orb Keyframes (Hardware Accelerated) */
+/* Floating Ambient Orbs (GPU composited) */
 @keyframes floatOrb {
   0%, 100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(12px, -16px, 0);
+    transform: translate3d(14px, -18px, 0);
   }
 }
 
 .animate-float-slow {
-  animation: floatOrb 8s ease-in-out infinite;
+  animation: floatOrb 9s ease-in-out infinite;
   transform: translateZ(0);
   will-change: transform;
 }
@@ -228,22 +274,5 @@ body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-}
-
-/* Custom Scrollbar for Desktop (disabled on mobile to avoid layout jank) */
-@media (min-width: 768px) {
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0a0d14;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
   }
 }

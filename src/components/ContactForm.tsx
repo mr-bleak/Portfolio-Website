@@ -101,32 +101,32 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="glow-card rounded-2xl p-6 sm:p-8">
+    <div className="glow-card rounded-2xl p-6 sm:p-8 bg-white border-slate-200/80 shadow-card-light">
       <div className="flex items-center justify-between mb-1">
-        <h3 className="text-xl font-bold text-white tracking-tight">
+        <h3 className="text-xl font-bold text-slate-900 tracking-tight">
           Send a Direct Inquiry
         </h3>
-        <span className="font-mono text-[10px] text-brand-accent px-2 py-0.5 rounded bg-brand-500/10 border border-brand-500/20">
+        <span className="font-mono text-[10px] text-blue-700 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 font-medium">
           SECURE·API
         </span>
       </div>
-      <p className="text-xs text-slate-400 mb-6">
+      <p className="text-xs text-slate-500 mb-6">
         Protected with sliding-window rate limiting, strict payload sanitization, and OWASP defense-in-depth.
       </p>
 
       {isSuccess ? (
-        <div className="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-6 text-center space-y-3 animate-fade-in">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3 animate-fade-in">
+          <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
             <CheckCircle className="w-6 h-6" />
           </div>
-          <h4 className="text-base font-bold text-white">Inquiry Received</h4>
-          <p className="text-xs text-emerald-300/90 leading-relaxed max-w-sm mx-auto">
+          <h4 className="text-base font-bold text-slate-900">Inquiry Received</h4>
+          <p className="text-xs text-emerald-800 leading-relaxed max-w-sm mx-auto">
             {receiptMessage}
           </p>
           <button
             type="button"
             onClick={() => setIsSuccess(false)}
-            className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-surface-light border border-white/10 rounded-lg hover:bg-surface interactive-touch active:scale-95 transition-transform"
+            className="mt-4 px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 interactive-touch active:scale-95 transition-transform shadow-xs"
           >
             Send Another Message
           </button>
@@ -134,16 +134,16 @@ export const ContactForm: React.FC = () => {
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {errors.general && (
-            <div className="p-3 rounded-lg bg-red-950/50 border border-red-500/30 text-red-300 text-xs flex items-start gap-2 animate-fade-in">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2 animate-fade-in">
+              <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
               <span>{errors.general}</span>
             </div>
           )}
 
           {/* Name Field */}
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-1.5 font-mono">
-              Your Name <span className="text-brand-accent">*</span>
+            <label htmlFor="contact-name" className="block text-xs font-medium text-slate-700 mb-1.5 font-mono">
+              Your Name <span className="text-blue-600">*</span>
             </label>
             <input
               id="contact-name"
@@ -153,19 +153,19 @@ export const ContactForm: React.FC = () => {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="e.g. Alex Morgan"
-              className={`w-full px-4 py-2.5 rounded-xl bg-surface-light/80 text-white text-sm border focus:outline-none focus:ring-1 focus:ring-brand-400/40 transition-all ${
-                errors.name ? 'border-red-500/60' : 'border-white/10 focus:border-brand-500/50'
+              className={`w-full px-4 py-2.5 rounded-xl bg-slate-50/70 text-slate-900 text-sm border focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all ${
+                errors.name ? 'border-red-400 bg-red-50/20' : 'border-slate-200 hover:border-slate-300'
               }`}
             />
             {errors.name && (
-              <p className="text-[11px] text-red-400 mt-1 font-mono">{errors.name}</p>
+              <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.name}</p>
             )}
           </div>
 
           {/* Email Field */}
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300 mb-1.5 font-mono">
-              Email Address <span className="text-brand-accent">*</span>
+            <label htmlFor="contact-email" className="block text-xs font-medium text-slate-700 mb-1.5 font-mono">
+              Email Address <span className="text-blue-600">*</span>
             </label>
             <input
               id="contact-email"
@@ -175,19 +175,19 @@ export const ContactForm: React.FC = () => {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="e.g. alex@company.com"
-              className={`w-full px-4 py-2.5 rounded-xl bg-surface-light/80 text-white text-sm border focus:outline-none focus:ring-1 focus:ring-brand-400/40 transition-all ${
-                errors.email ? 'border-red-500/60' : 'border-white/10 focus:border-brand-500/50'
+              className={`w-full px-4 py-2.5 rounded-xl bg-slate-50/70 text-slate-900 text-sm border focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all ${
+                errors.email ? 'border-red-400 bg-red-50/20' : 'border-slate-200 hover:border-slate-300'
               }`}
             />
             {errors.email && (
-              <p className="text-[11px] text-red-400 mt-1 font-mono">{errors.email}</p>
+              <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.email}</p>
             )}
           </div>
 
           {/* Message Field */}
           <div>
-            <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-1.5 font-mono">
-              Project Details or Message <span className="text-brand-accent">*</span>
+            <label htmlFor="contact-message" className="block text-xs font-medium text-slate-700 mb-1.5 font-mono">
+              Project Details or Message <span className="text-blue-600">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -196,29 +196,29 @@ export const ContactForm: React.FC = () => {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Describe your project, timeline, or technologies of interest..."
-              className={`w-full px-4 py-2.5 rounded-xl bg-surface-light/80 text-white text-sm border focus:outline-none focus:ring-1 focus:ring-brand-400/40 transition-all resize-none ${
-                errors.message ? 'border-red-500/60' : 'border-white/10 focus:border-brand-500/50'
+              className={`w-full px-4 py-2.5 rounded-xl bg-slate-50/70 text-slate-900 text-sm border focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all resize-none ${
+                errors.message ? 'border-red-400 bg-red-50/20' : 'border-slate-200 hover:border-slate-300'
               }`}
             />
             {errors.message && (
-              <p className="text-[11px] text-red-400 mt-1 font-mono">{errors.message}</p>
+              <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.message}</p>
             )}
           </div>
 
-          {/* Submit Button with Cyber Shimmer */}
+          {/* Submit Button with Designer Shimmer */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-all shadow-md shadow-brand-600/25 active:scale-[0.98] disabled:opacity-50 interactive-touch border border-brand-400/30"
+            className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/25 active:scale-[0.98] disabled:opacity-50 interactive-touch"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-brand-200" />
+                <Loader2 className="w-4 h-4 animate-spin text-blue-200" />
                 <span>Verifying & Sending...</span>
               </>
             ) : (
               <>
-                <Send className="w-4 h-4 text-brand-200" />
+                <Send className="w-4 h-4 text-white" />
                 <span>Send Message</span>
               </>
             )}

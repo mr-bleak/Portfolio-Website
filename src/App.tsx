@@ -13,7 +13,7 @@ export const App: React.FC = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background cyber-grid-bg text-slate-100 selection:bg-brand-500/30 selection:text-brand-100 relative">
+    <div className="min-h-screen flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative">
       {/* Top Navigation */}
       <Navbar />
 
