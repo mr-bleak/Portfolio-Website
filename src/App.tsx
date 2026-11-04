@@ -13,12 +13,12 @@ export const App: React.FC = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative">
+    <div className="min-h-screen w-full flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative overflow-x-clip">
       {/* Top Navigation */}
       <Navbar />
 
       {/* Main Content Sections */}
-      <main className="flex-1">
+      <main className="flex-1 w-full pb-8 md:pb-0">
         <HeroSection />
         <TechnologiesSection />
         <ServicesSection />
@@ -35,4 +35,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-
