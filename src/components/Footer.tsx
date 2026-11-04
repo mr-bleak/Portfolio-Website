@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
-        <div className="border-t border-slate-200/80 pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
+        <div className="reveal-on-scroll delay-2 border-t border-slate-200/80 pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
           
           {/* Brand & Attribution */}
           <div className="text-center md:text-left space-y-1">

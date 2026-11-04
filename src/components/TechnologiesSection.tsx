@@ -38,8 +38,8 @@ export const TechnologiesSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mb-6 sm:mb-10">
+        {/* Section Header with 2-second Scroll Fade-in */}
+        <div className="reveal-on-scroll delay-1 max-w-3xl mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-2">
             <Code2 className="w-3.5 h-3.5" />
             <span className="font-mono">[ 02 ] Developer Toolchain</span>
@@ -53,7 +53,7 @@ export const TechnologiesSection: React.FC = () => {
         </div>
 
         {/* Android Material-Style Filter Chips with Horizontal Scroll */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0 touch-pan-x">
+        <div className="reveal-on-scroll delay-2 flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0 touch-pan-x">
           {categories.map((category) => {
             const isSelected = selectedCategory === category;
             return (
@@ -78,10 +78,10 @@ export const TechnologiesSection: React.FC = () => {
 
         {/* Technologies Grid: Reshaped for Android Mobile Screens */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
-          {filteredTechnologies.map((tech) => (
+          {filteredTechnologies.map((tech, idx) => (
             <div
               key={tech.id}
-              className={`glow-card rounded-2xl p-4 sm:p-5 lg:p-6 flex flex-col justify-between group ${
+              className={`reveal-on-scroll delay-${(idx % 4) + 1} glow-card rounded-2xl p-4 sm:p-5 lg:p-6 flex flex-col justify-between group ${
                 tech.isFeatured
                   ? 'bg-gradient-to-b from-blue-50/40 via-white to-white border-blue-200 shadow-md'
                   : 'bg-white'
@@ -142,8 +142,8 @@ export const TechnologiesSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Key Arsenal Highlights Banner */}
-        <div className="mt-8 sm:mt-12 lg:mt-16 rounded-2xl glow-card p-4 sm:p-6 lg:p-8">
+        {/* Key Arsenal Highlights Banner with 2-second Scroll Fade-in */}
+        <div className="reveal-on-scroll delay-2 mt-8 sm:mt-12 lg:mt-16 rounded-2xl glow-card p-4 sm:p-6 lg:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80">
             
             <div className="flex items-start gap-3 pt-3 first:pt-0 sm:pt-0 sm:px-4 first:sm:pl-0 group">

@@ -39,8 +39,8 @@ export const ContactSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mb-6 sm:mb-10">
+        {/* Section Header with 2-second Scroll Fade-in */}
+        <div className="reveal-on-scroll delay-1 max-w-3xl mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span className="font-mono">[ 04 ] Get in Touch</span>
@@ -53,8 +53,8 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Project Callout Banner */}
-        <div className="mb-6 sm:mb-10 rounded-2xl glow-card p-4 sm:p-6 lg:p-8 bg-gradient-to-r from-blue-50/70 via-white to-indigo-50/50 border-blue-200/80 shadow-card-light">
+        {/* Project Callout Banner with 2-second Scroll Fade-in */}
+        <div className="reveal-on-scroll delay-2 mb-6 sm:mb-10 rounded-2xl glow-card p-4 sm:p-6 lg:p-8 bg-gradient-to-r from-blue-50/70 via-white to-indigo-50/50 border-blue-200/80 shadow-card-light">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div className="space-y-1 max-w-xl">
               <h3 className="text-base xs:text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -80,8 +80,8 @@ export const ContactSection: React.FC = () => {
         {/* Main Grid: Direct Channels on Left, Form on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
           
-          {/* Left: Contact Channels */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
+          {/* Left: Contact Channels with 2-second Scroll Fade-in */}
+          <div className="reveal-on-scroll delay-2 lg:col-span-5 space-y-4 sm:space-y-5">
             
             {/* WhatsApp Featured Action Box */}
             <div className="rounded-2xl glow-card p-4 sm:p-5 space-y-3 border-emerald-200 bg-gradient-to-br from-emerald-50/60 via-white to-white shadow-card-light">
@@ -174,8 +174,8 @@ export const ContactSection: React.FC = () => {
 
           </div>
 
-          {/* Right: Interactive Zod-Validated API Form */}
-          <div className="lg:col-span-7">
+          {/* Right: Interactive Zod-Validated API Form with 2-second Scroll Fade-in */}
+          <div className="reveal-on-scroll delay-3 lg:col-span-7">
             <ContactForm />
           </div>
 

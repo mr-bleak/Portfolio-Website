@@ -34,7 +34,7 @@ export const HeroSection: React.FC = () => {
         <div className="lg:hidden flex flex-col items-start space-y-4 mb-2">
           
           {/* Status Badges Row */}
-          <div className="flex flex-wrap items-center gap-2 w-full">
+          <div className="reveal-on-scroll delay-1 flex flex-wrap items-center gap-2 w-full">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold shadow-xs">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Android Mobile Profile Identity Card */}
-          <div className="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="reveal-on-scroll delay-2 w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
             {/* Portrait Thumbnail with rounded corners and ring */}
             <div className="relative w-20 h-20 xs:w-22 xs:h-22 rounded-xl overflow-hidden bg-slate-100 shrink-0 ring-2 ring-blue-500/20 shadow-xs">
               <img
@@ -81,7 +81,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Biography Text for Mobile */}
-          <div className="space-y-2.5 text-slate-600 text-[13px] xs:text-sm leading-relaxed p-1">
+          <div className="reveal-on-scroll delay-3 space-y-2.5 text-slate-600 text-[13px] xs:text-sm leading-relaxed p-1">
             {heroBioParagraphs.map((paragraph, index) => (
               <p key={index}>
                 {paragraph}
@@ -90,7 +90,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Key Highlights Chips */}
-          <div className="grid grid-cols-1 xs:grid-cols-2 gap-2 w-full pt-1">
+          <div className="reveal-on-scroll delay-4 grid grid-cols-1 xs:grid-cols-2 gap-2 w-full pt-1">
             <div className="inline-flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/90 shadow-xs text-xs text-slate-700">
               <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
               <span className="font-medium">OWASP Defense-in-Depth</span>
@@ -102,7 +102,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Action Buttons for Mobile */}
-          <div className="flex flex-col xs:flex-row items-stretch gap-2.5 w-full pt-2">
+          <div className="reveal-on-scroll delay-5 flex flex-col xs:flex-row items-stretch gap-2.5 w-full pt-2">
             <a
               href="#technologies"
               className="cyber-btn flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-xs xs:text-sm shadow-md shadow-blue-500/25 active:scale-95 transition-transform"

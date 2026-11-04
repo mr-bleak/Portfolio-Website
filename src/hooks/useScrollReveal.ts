@@ -1,24 +1,18 @@
 import { useEffect } from 'react';
 
 /**
- * Bulletproof, high-performance scroll reveal observer.
- * Instantly reveals all content on mobile/Android devices to guarantee zero scrolling lag or invisible elements.
- * On desktop, provides smooth 60fps GPU compositor transitions.
+ * High-performance, 60fps scroll reveal observer.
+ * Triggers a cinematic 2-second fade-in animation as elements scroll into the viewport.
+ * Uses native IntersectionObserver on both mobile and desktop for zero main-thread blocking.
  */
 export function useScrollReveal() {
   useEffect(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // On mobile devices or reduced motion mode, reveal everything immediately
-    if (isMobile || prefersReducedMotion) {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
-        el.classList.add('is-revealed');
-      });
-      return;
-    }
-
-    if (typeof IntersectionObserver === 'undefined') {
+    // Respect user accessibility preference for reduced motion
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
         el.classList.add('is-revealed');
       });
@@ -35,23 +29,17 @@ export function useScrollReveal() {
         });
       },
       {
-        rootMargin: '120px 0px 120px 0px',
-        threshold: 0.01,
+        root: null,
+        // Trigger as element enters the viewport with a slight bottom buffer
+        rootMargin: '0px 0px -30px 0px',
+        threshold: 0.04,
       }
     );
 
     const elements = document.querySelectorAll('.reveal-on-scroll');
     elements.forEach((el) => observer.observe(el));
 
-    // Fallback timer: ensures every element is revealed even on slow/throttled devices
-    const fallbackTimer = setTimeout(() => {
-      document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)').forEach((el) => {
-        el.classList.add('is-revealed');
-      });
-    }, 600);
-
     return () => {
-      clearTimeout(fallbackTimer);
       observer.disconnect();
     };
   }, []);
