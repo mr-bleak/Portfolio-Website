@@ -30,9 +30,9 @@ export function useScrollReveal() {
       },
       {
         root: null,
-        // Trigger as element enters the viewport with a slight bottom buffer
-        rootMargin: '0px 0px -30px 0px',
-        threshold: 0.04,
+        // Trigger slightly ahead of entry for ultra-smooth entrance without visual lag
+        rootMargin: '0px 0px 40px 0px',
+        threshold: 0.01,
       }
     );
 

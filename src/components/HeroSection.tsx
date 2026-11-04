@@ -13,14 +13,13 @@ export const HeroSection: React.FC = () => {
       className="relative pt-4 sm:pt-10 md:pt-14 lg:pt-20 pb-12 sm:pb-16 lg:pb-28 overflow-hidden border-b border-slate-200/70"
       aria-label="Profile and Introduction"
     >
-      {/* Background ambient lighting */}
+      {/* Background ambient lighting (Static, Zero-Lag) */}
       <div 
-        className="absolute top-0 right-1/4 -z-10 w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-blue-400/15 rounded-full blur-3xl pointer-events-none animate-float-slow"
+        className="absolute top-0 right-1/4 -z-10 w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-blue-400/12 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
       <div 
-        className="absolute bottom-0 left-6 -z-10 w-40 h-40 sm:w-60 sm:h-60 bg-indigo-300/15 rounded-full blur-3xl pointer-events-none animate-float-slow"
-        style={{ animationDelay: '-4s' }}
+        className="absolute bottom-0 left-6 -z-10 w-40 h-40 sm:w-60 sm:h-60 bg-indigo-300/12 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
