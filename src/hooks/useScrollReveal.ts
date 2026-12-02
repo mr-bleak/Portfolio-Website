@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 
 /**
  * Coordinates 60fps compositor-accelerated alternating left/right bounce reveals:
- * - First section (.reveal-hero) triggers cleanly once the page finishes loading.
+ * - First section (.reveal-hero) triggers smoothly as soon as heroReady becomes true.
  * - Subsequent sections (.reveal-on-scroll) trigger on viewport intersection.
  */
-export function useScrollReveal() {
+export function useScrollReveal(heroReady: boolean) {
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -20,23 +20,6 @@ export function useScrollReveal() {
     if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       revealImmediate('.reveal-hero, .reveal-on-scroll');
       return;
-    }
-
-    let rafId1 = 0;
-    let rafId2 = 0;
-
-    const triggerHeroLoadAnimation = () => {
-      rafId1 = window.requestAnimationFrame(() => {
-        rafId2 = window.requestAnimationFrame(() => {
-          revealImmediate('.reveal-hero');
-        });
-      });
-    };
-
-    if (document.readyState === 'complete') {
-      triggerHeroLoadAnimation();
-    } else {
-      window.addEventListener('load', triggerHeroLoadAnimation, { once: true });
     }
 
     const observer = new IntersectionObserver(
@@ -59,10 +42,27 @@ export function useScrollReveal() {
     scrollElements.forEach((el) => observer.observe(el));
 
     return () => {
-      window.removeEventListener('load', triggerHeroLoadAnimation);
-      if (rafId1) window.cancelAnimationFrame(rafId1);
-      if (rafId2) window.cancelAnimationFrame(rafId2);
       observer.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!heroReady) return;
+
+    let rafId1 = 0;
+    let rafId2 = 0;
+
+    rafId1 = window.requestAnimationFrame(() => {
+      rafId2 = window.requestAnimationFrame(() => {
+        document.querySelectorAll('.reveal-hero').forEach((el) => {
+          el.classList.add('is-revealed');
+        });
+      });
+    });
+
+    return () => {
+      if (rafId1) window.cancelAnimationFrame(rafId1);
+      if (rafId2) window.cancelAnimationFrame(rafId2);
+    };
+  }, [heroReady]);
 }

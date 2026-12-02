@@ -43,7 +43,7 @@ if (fs.existsSync(clientDistPath)) {
       } else if (filePath.endsWith('.html')) {
         res.header('Cache-Control', 'no-cache');
       } else {
-        res.header('Cache-Control', 'public, max-age=86400');
+        res.header('Cache-Control', 'public, max-age=604800');
       }
     },
   });
