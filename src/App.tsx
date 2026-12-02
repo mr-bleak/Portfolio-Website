@@ -13,8 +13,8 @@ export const App: React.FC = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative overflow-x-clip">
-      {/* Interactive 35x35 Thin Black Grid Background (Drifts Top-Left -> Bottom-Right, Expands at Cursor) */}
+    <div className="min-h-screen w-full flex flex-col bg-[#f4efe6] light-ambient-bg text-[#141413] selection:bg-blue-600/20 selection:text-blue-900 relative overflow-x-clip">
+      {/* Moving 35x35 Thin Black Grid Background (Top-Left to Bottom-Right) */}
       <InteractiveGridBackground />
 
       {/* Content Layer above Background Canvas */}

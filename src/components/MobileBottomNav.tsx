@@ -34,10 +34,10 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <aside
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 border-t border-slate-200/90 px-2 xs:px-3 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#f4efe6] border-t-2 border-[#141413] px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       aria-label="Mobile Bottom Navigation"
     >
-      <div className="flex items-center justify-around max-w-md mx-auto">
+      <div className="flex items-center justify-around max-w-md mx-auto gap-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeSection === item.id;
@@ -45,16 +45,16 @@ export const MobileBottomNav: React.FC = () => {
             <a
               key={item.id}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-colors duration-200 interactive-touch shrink-0 ${
+              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 transition-all duration-150 interactive-touch border-2 ${
                 isActive
-                  ? 'text-blue-600 bg-blue-50/90 font-semibold'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-[#fffdf9] text-[#141413] border-[#141413] shadow-[2px_2px_0_#141413] font-bold'
+                  : 'text-zinc-700 hover:text-[#141413] border-transparent font-medium'
               }`}
               aria-label={`Jump to ${item.label} section`}
               aria-current={isActive ? 'page' : undefined}
             >
-              <Icon className={`w-5 h-5 mb-0.5 ${isActive ? 'text-blue-600' : ''}`} />
-              <span className="text-[11px] tracking-tight leading-none mt-0.5">{item.label}</span>
+              <Icon className={`w-4 h-4 mb-0.5 ${isActive ? 'text-blue-700' : ''}`} />
+              <span className="text-[10px] font-mono uppercase tracking-wider leading-none mt-0.5">{item.label}</span>
             </a>
           );
         })}

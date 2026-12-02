@@ -51,33 +51,41 @@ export const ContactSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
+        {/* Retro Section Header */}
         <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
-          <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1.5">
-            Get in Touch
-          </p>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+          <span className="inline-block px-2.5 py-1 bg-[#ebe3d5] border-2 border-[#141413] text-[11px] font-mono font-bold text-[#141413] uppercase tracking-wider mb-3">
+            Contact // Direct Channels
+          </span>
+          <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Contact me
           </h2>
-          <p className="mt-2 text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="mt-2.5 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Available for web development, Passive Website Security Audits, and SEO optimization projects. Reach out directly through your preferred channel.
           </p>
         </div>
 
-        {/* Clean 2x2 Direct Contact Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {/* Retro 2x2 Direct Contact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
 
           {/* 1. WhatsApp */}
-          <div className="reveal-on-scroll delay-1 rounded-2xl glow-card p-5 sm:p-6 flex flex-col justify-between bg-white">
-            <div className="flex items-start gap-4 mb-5">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-5 h-5" />
+          <div className="reveal-on-scroll delay-1 glow-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-[#dcfce7] px-2 py-0.5 border border-[#141413]">
+                  Channel 01 // Instant
+                </span>
               </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">WhatsApp</h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  Quickest channel for project discussions, website audit requests, and scoping.
-                </p>
+
+              <div className="flex items-start gap-4 mb-5">
+                <div className="w-11 h-11 bg-[#dcfce7] border-2 border-[#141413] text-emerald-800 flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="retro-display text-xl font-bold text-[#141413]">WhatsApp</h3>
+                  <p className="text-xs sm:text-sm text-[#27272a] mt-1">
+                    Quickest channel for project discussions, website audit requests, and scoping.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -85,7 +93,7 @@ export const ContactSection: React.FC = () => {
               href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold interactive-touch shadow-xs"
+              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-mono font-bold uppercase text-xs tracking-wider interactive-touch"
             >
               <span>Message on WhatsApp</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -93,34 +101,40 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 2. Email */}
-          <div className="reveal-on-scroll delay-2 rounded-2xl glow-card p-5 sm:p-6 flex flex-col justify-between bg-white">
+          <div className="reveal-on-scroll delay-2 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-800 bg-[#dbeafe] px-2 py-0.5 border border-[#141413]">
+                  Channel 02 // Email
+                </span>
+              </div>
+
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-[#dbeafe] border-2 border-[#141413] text-blue-800 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-slate-900">Direct Email</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <h3 className="retro-display text-xl font-bold text-[#141413]">Direct Email</h3>
+                  <p className="text-xs sm:text-sm text-[#27272a] mt-1">
                     Send website URLs for security/SEO audits, briefs, or formal proposals.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 mb-4">
-                <span className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
+              <div className="p-3 bg-[#ebe3d5] border-2 border-[#141413] flex items-center justify-between gap-2 mb-4">
+                <span className="text-xs sm:text-sm font-mono font-bold text-[#141413] truncate">
                   {contactInfo.email}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopy(contactInfo.email, 'email')}
-                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-blue-600 text-xs font-medium transition-colors flex items-center gap-1.5 shrink-0"
+                  className="px-2.5 py-1 bg-[#fffdf9] hover:bg-[#f4efe6] border-2 border-[#141413] text-[#141413] text-xs font-mono font-bold uppercase transition-colors flex items-center gap-1.5 shrink-0"
                   aria-label="Copy Email Address"
                 >
                   {copiedType === 'email' ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-semibold">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="text-emerald-800">Copied</span>
                     </>
                   ) : (
                     <>
@@ -134,7 +148,7 @@ export const ContactSection: React.FC = () => {
 
             <a
               href={`mailto:${contactInfo.email}`}
-              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold interactive-touch shadow-xs"
+              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-blue-700 hover:bg-blue-800 text-white font-mono font-bold uppercase text-xs tracking-wider interactive-touch"
             >
               <span>Send Email</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -142,34 +156,40 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 3. Phone */}
-          <div className="reveal-on-scroll delay-3 rounded-2xl glow-card p-5 sm:p-6 flex flex-col justify-between bg-white">
+          <div className="reveal-on-scroll delay-3 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413] bg-[#fef3c7] px-2 py-0.5 border border-[#141413]">
+                  Channel 03 // Voice
+                </span>
+              </div>
+
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-[#fef3c7] border-2 border-[#141413] text-[#141413] flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Phone</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <h3 className="retro-display text-xl font-bold text-[#141413]">Phone</h3>
+                  <p className="text-xs sm:text-sm text-[#27272a] mt-1">
                     Direct call for urgent consultations and project alignment.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 mb-4">
-                <span className="text-xs sm:text-sm font-semibold text-slate-900">
+              <div className="p-3 bg-[#ebe3d5] border-2 border-[#141413] flex items-center justify-between gap-2 mb-4">
+                <span className="text-xs sm:text-sm font-mono font-bold text-[#141413]">
                   {contactInfo.phoneDisplay}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopy(contactInfo.phoneDisplay, 'phone')}
-                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-blue-600 text-xs font-medium transition-colors flex items-center gap-1.5 shrink-0"
+                  className="px-2.5 py-1 bg-[#fffdf9] hover:bg-[#f4efe6] border-2 border-[#141413] text-[#141413] text-xs font-mono font-bold uppercase transition-colors flex items-center gap-1.5 shrink-0"
                   aria-label="Copy Phone Number"
                 >
                   {copiedType === 'phone' ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-semibold">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="text-emerald-800">Copied</span>
                     </>
                   ) : (
                     <>
@@ -183,7 +203,7 @@ export const ContactSection: React.FC = () => {
 
             <a
               href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`}
-              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold interactive-touch shadow-xs"
+              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#141413] hover:bg-zinc-800 text-[#f4efe6] font-mono font-bold uppercase text-xs tracking-wider interactive-touch"
             >
               <span>Call {contactInfo.phoneDisplay}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -191,22 +211,28 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 4. LinkedIn */}
-          <div className="reveal-on-scroll delay-4 rounded-2xl glow-card p-5 sm:p-6 flex flex-col justify-between bg-white">
+          <div className="reveal-on-scroll delay-4 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-900 bg-[#e0f2fe] px-2 py-0.5 border border-[#141413]">
+                  Channel 04 // Network
+                </span>
+              </div>
+
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 text-[#0077b5] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-[#e0f2fe] border-2 border-[#141413] text-[#0077b5] flex items-center justify-center shrink-0">
                   <LinkedInIcon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-slate-900">LinkedIn</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <h3 className="retro-display text-xl font-bold text-[#141413]">LinkedIn</h3>
+                  <p className="text-xs sm:text-sm text-[#27272a] mt-1">
                     Connect professionally for ongoing engineering and audit engagements.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 mb-4">
-                <span className="text-xs sm:text-sm font-semibold text-slate-800 truncate block">
+              <div className="p-3 bg-[#ebe3d5] border-2 border-[#141413] mb-4">
+                <span className="text-xs sm:text-sm font-mono font-bold text-[#141413] truncate block">
                   linkedin.com/in/om-dohe-947435369
                 </span>
               </div>
@@ -216,7 +242,7 @@ export const ContactSection: React.FC = () => {
               href={contactInfo.linkedIn}
               target="_blank"
               rel="noopener noreferrer"
-              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0077b5] hover:bg-[#005f93] text-white text-sm font-semibold interactive-touch shadow-xs"
+              className="cyber-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0077b5] hover:bg-[#005f93] text-white font-mono font-bold uppercase text-xs tracking-wider interactive-touch"
             >
               <span>View LinkedIn Profile</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />

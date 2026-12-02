@@ -14,33 +14,33 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white pt-8 pb-24 md:pb-8">
+    <footer className="border-t-2 border-[#141413] bg-[#f4efe6] pt-8 pb-24 md:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-5">
 
           {/* Brand & Copyright */}
           <div className="text-center md:text-left space-y-1">
             <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="font-bold text-slate-900 text-sm tracking-tight">
+              <span className="font-mono font-bold text-[#141413] text-sm uppercase tracking-wider">
                 {footerData.brandTitle}
               </span>
-              <span className="text-slate-300">|</span>
-              <span className="text-xs text-slate-600 font-medium">
+              <span className="text-[#141413] font-mono">//</span>
+              <span className="text-xs font-mono text-zinc-700">
                 {footerData.brandSubtitle}
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs font-mono text-zinc-700">
               &copy; {footerData.copyrightYear} {contactInfo.fullName}. All rights reserved.
             </p>
           </div>
 
           {/* Navigation Links */}
-          <nav className="flex flex-wrap justify-center gap-5 text-xs sm:text-sm font-medium text-slate-600" aria-label="Footer Navigation">
+          <nav className="flex flex-wrap justify-center gap-5 text-xs font-mono font-bold uppercase tracking-wider text-[#141413]" aria-label="Footer Navigation">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-blue-600 transition-colors"
+                className="hover:text-blue-700 hover:underline underline-offset-4 transition-colors"
               >
                 {link.label}
               </a>
@@ -51,11 +51,11 @@ export const Footer: React.FC = () => {
           <button
             onClick={scrollToTop}
             type="button"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 hover:text-blue-600 border border-slate-200 transition-colors interactive-touch"
+            className="cyber-btn inline-flex items-center gap-2 px-4 py-2 bg-[#fffdf9] hover:bg-[#ebe3d5] text-xs font-mono font-bold uppercase tracking-wider text-[#141413] interactive-touch"
             aria-label="Scroll back to top of the page"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-blue-600" />
+            <ArrowUp className="w-3.5 h-3.5 text-blue-700" />
           </button>
 
         </div>
