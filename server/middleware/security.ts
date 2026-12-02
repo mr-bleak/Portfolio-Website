@@ -9,8 +9,8 @@ import { serverConfig } from '../config/env.js';
  */
 export async function registerSecurityMiddleware(fastify: FastifyInstance): Promise<void> {
   const connectSources = serverConfig.isProduction
-    ? ["'self'", 'https://omdohe.dev']
-    : ["'self'", 'https://omdohe.dev', 'http://127.0.0.1:*', 'http://localhost:*', 'ws://localhost:*'];
+    ? ["'self'", 'https://om.dohetechnologies.com']
+    : ["'self'", 'https://om.dohetechnologies.com', 'http://127.0.0.1:*', 'http://localhost:*', 'ws://localhost:*'];
 
   await fastify.register(helmet, {
     contentSecurityPolicy: {

@@ -7,7 +7,7 @@ import {
 export const contactInfo: ContactInfo = {
   fullName: 'Om Dohe',
   role: 'Web Developer',
-  canonicalUrl: 'https://omdohe.dev/',
+  canonicalUrl: 'https://om.dohetechnologies.com/',
   email: 'omdohe3174@gmail.com',
   phone: '+91 92261 16816',
   phoneDisplay: '+91 92261 16816',

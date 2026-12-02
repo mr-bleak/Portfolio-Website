@@ -4,8 +4,8 @@ export const serverConfig = {
   isProduction: process.env.NODE_ENV === 'production',
   trustProxy: process.env.TRUST_PROXY === 'true',
   allowedOrigins: [
-    'https://omdohe.dev',
-    'https://www.omdohe.dev',
+    'https://om.dohetechnologies.com',
+    'https://www.om.dohetechnologies.com',
     ...(process.env.NODE_ENV !== 'production'
       ? [
           'http://localhost:3000',
