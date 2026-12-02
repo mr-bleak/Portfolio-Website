@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { User, Cpu, ShieldCheck, MessageSquare } from 'lucide-react';
+import { User, ShieldCheck, MessageSquare } from 'lucide-react';
 
 export const MobileBottomNav: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('me');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['me', 'technologies', 'services', 'contact'];
+      const sections = ['me', 'services', 'contact'];
       const scrollPos = window.scrollY + window.innerHeight * 0.4;
 
       for (const sectionId of sections) {
@@ -28,7 +28,6 @@ export const MobileBottomNav: React.FC = () => {
 
   const navItems = [
     { id: 'me', label: 'About', href: '#me', icon: User },
-    { id: 'technologies', label: 'Stack', href: '#technologies', icon: Cpu },
     { id: 'services', label: 'Services', href: '#services', icon: ShieldCheck },
     { id: 'contact', label: 'Contact', href: '#contact', icon: MessageSquare },
   ];

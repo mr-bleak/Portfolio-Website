@@ -1,19 +1,3 @@
-export type TechCategory =
-  | 'All Stack'
-  | 'Frontend & UI'
-  | 'Backend & APIs'
-  | 'Database & Cloud'
-  | 'Languages & Core';
-
-export interface TechnologyItem {
-  id: string;
-  name: string;
-  category: TechCategory;
-  role: string;
-  description: string;
-  tags: string[];
-}
-
 export interface ServiceOffering {
   id: string;
   title: string;

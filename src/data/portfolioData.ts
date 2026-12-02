@@ -1,6 +1,5 @@
 import {
   ContactInfo,
-  TechnologyItem,
   ServiceOffering,
   AuditPromotion,
 } from '../types/portfolio';
@@ -20,73 +19,6 @@ export const contactInfo: ContactInfo = {
 export const heroBioParagraphs = [
   'I build fast, responsive, and secure websites and full-stack web applications for businesses, startups, and personal brands.',
   'Alongside end-to-end development, I help clients safeguard their web presence and grow organic traffic through Passive Website Security Audits and Technical SEO Optimization.',
-];
-
-export const technologiesData: TechnologyItem[] = [
-  {
-    id: 'react-19',
-    name: 'React 19',
-    category: 'Frontend & UI',
-    role: 'Frontend Framework',
-    description: 'Responsive single-page applications built with clean component architecture and smooth UI transitions.',
-    tags: ['Hooks', 'Component Architecture', 'SPAs'],
-  },
-  {
-    id: 'typescript',
-    name: 'TypeScript',
-    category: 'Frontend & UI',
-    role: 'Type Safety',
-    description: 'Strict compile-time type contracts and modular interfaces for reliable, maintainable production code.',
-    tags: ['Strict Typing', 'Interfaces', 'Generics'],
-  },
-  {
-    id: 'nodejs',
-    name: 'Node.js',
-    category: 'Backend & APIs',
-    role: 'Backend Runtime',
-    description: 'High-throughput REST APIs, asynchronous services, and clean server-side business logic.',
-    tags: ['REST APIs', 'Async I/O', 'Microservices'],
-  },
-  {
-    id: 'supabase',
-    name: 'Supabase',
-    category: 'Database & Cloud',
-    role: 'Database & Auth',
-    description: 'Relational PostgreSQL modeling, authentication workflows, and Row-Level Security (RLS) access rules.',
-    tags: ['PostgreSQL', 'RLS Policies', 'Auth'],
-  },
-  {
-    id: 'python',
-    name: 'Python',
-    category: 'Languages & Core',
-    role: 'Automation & Tooling',
-    description: 'Automated security/SEO inspection scripts, data processing workflows, and backend utilities.',
-    tags: ['Automation', 'APIs', 'Scripting'],
-  },
-  {
-    id: 'javascript',
-    name: 'JavaScript (ES6+)',
-    category: 'Languages & Core',
-    role: 'Core Language',
-    description: 'Modern ECMAScript execution, asynchronous flows, Web APIs, and client runtime optimization.',
-    tags: ['ES6+', 'Web APIs', 'Performance'],
-  },
-  {
-    id: 'css3-motion',
-    name: 'CSS3 & Tailwind',
-    category: 'Frontend & UI',
-    role: 'Styling & Layout',
-    description: 'Mobile-first responsive layouts, Grid and Flexbox systems, and GPU-composited animations.',
-    tags: ['Grid & Flexbox', 'Responsive UI', '60fps Motion'],
-  },
-  {
-    id: 'html5-standards',
-    name: 'HTML5 & SEO Markup',
-    category: 'Frontend & UI',
-    role: 'Semantics & Indexing',
-    description: 'Accessible semantic markup structured for search engine crawlability and strong Core Web Vitals.',
-    tags: ['Semantic HTML', 'WCAG A11y', 'Technical SEO'],
-  },
 ];
 
 export const servicesData: ServiceOffering[] = [

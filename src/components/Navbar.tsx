@@ -7,7 +7,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['me', 'technologies', 'services', 'contact'];
+      const sections = ['me', 'services', 'contact'];
       const scrollPos = window.scrollY + 160;
 
       for (const sectionId of sections) {
@@ -29,7 +29,6 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { id: 'me', label: 'About', href: '#me' },
-    { id: 'technologies', label: 'Technologies', href: '#technologies' },
     { id: 'services', label: 'Services', href: '#services' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ];
