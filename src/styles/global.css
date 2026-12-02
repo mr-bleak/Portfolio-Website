@@ -96,10 +96,10 @@ html.is-scrolling ::-webkit-scrollbar-thumb {
 }
 
 .pixel-retro {
-  font-family: 'Silkscreen', ui-monospace, 'Courier New', monospace;
+  font-family: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-shadow: 3px 3px 0px #2563eb;
+  letter-spacing: 0.015em;
+  text-shadow: 2px 2px 0px #1e40af;
 }
 
 /* ==========================================================================
