@@ -1,4 +1,4 @@
-export type TechCategory = 
+export type TechCategory =
   | 'All Stack'
   | 'Frontend & UI'
   | 'Backend & APIs'
@@ -9,31 +9,30 @@ export interface TechnologyItem {
   id: string;
   name: string;
   category: TechCategory;
-  badge: string;
-  isFeatured?: boolean;
-  status: string;
+  role: string;
   description: string;
   tags: string[];
 }
 
 export interface ServiceOffering {
   id: string;
-  index: string;
   title: string;
-  domain: string;
-  badge: string;
+  category: string;
   description: string;
   highlights: string[];
+  featured?: boolean;
 }
 
-export interface ArsenalHighlight {
+export interface AuditPromotion {
+  eyebrow: string;
   title: string;
   description: string;
+  deliverables: string[];
+  ctaWhatsAppText: string;
 }
 
 export interface ContactInfo {
   fullName: string;
-  heroDisplay: string;
   role: string;
   canonicalUrl: string;
   email: string;
@@ -43,4 +42,3 @@ export interface ContactInfo {
   whatsAppNumber: string;
   whatsAppPreFill: string;
 }
-

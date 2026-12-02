@@ -18,7 +18,7 @@
 }
 
 /* ==========================================================================
-   NATURAL FLUID DOCUMENT SCROLLING (Zero Scrolling Lock, Zero Jank)
+   NATURAL FLUID DOCUMENT SCROLLING
    ========================================================================== */
 html {
   scroll-behavior: smooth;
@@ -42,7 +42,7 @@ body {
 }
 
 /* ==========================================================================
-   CUSTOM BLUE COLORED SCROLLBAR (Ultra-Smooth, Pill-Shaped, Elegant)
+   CUSTOM BLUE SCROLLBAR
    ========================================================================== */
 ::-webkit-scrollbar {
   width: 9px;
@@ -58,52 +58,40 @@ body {
   background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
   border-radius: 9999px;
   border: 2px solid #f1f5f9;
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
   transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.4);
 }
 
 /* ==========================================================================
-   LUXURY LIGHT AMBIENT BACKGROUND & MESH
+   CLEAN LIGHT AMBIENT BACKGROUND
    ========================================================================== */
 .light-ambient-bg {
   background-color: #f8fafc;
-  background-image: 
-    radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.07) 0%, transparent 45%),
-    radial-gradient(circle at 90% 25%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 50% 65%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 88% 25%, rgba(37, 99, 235, 0.04) 0%, transparent 45%);
 }
 
 /* ==========================================================================
-   DESIGNER GLASSMORPHISM (Light & Mobile-Optimized)
+   MOBILE-SAFE HEADER GLASSMORPHISM
    ========================================================================== */
 .mobile-safe-glass {
   background-color: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
 }
 
 @media (min-width: 768px) {
   .mobile-safe-glass {
-    background-color: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-    box-shadow: 0 4px 25px -4px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
   }
-}
-
-/* 60 FPS Compositor-Only Transitions */
-.gpu-accelerated {
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 .interactive-touch {
@@ -113,16 +101,16 @@ body {
 }
 
 /* ==========================================================================
-   DESIGNER GLOW CARD (Lightweight, 60fps GPU-Accelerated)
+   CARD SURFACE (Lightweight, Compositor-Safe)
    ========================================================================== */
 .glow-card {
   position: relative;
   background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 1rem;
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease-out;
 }
 
@@ -130,68 +118,71 @@ body {
   .glow-card:hover {
     transform: translate3d(0, -3px, 0);
     border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 12px 24px -6px rgba(37, 99, 245, 0.1), 0 4px 8px -2px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
   }
 }
 
-/* Android / Touch Device Tactile Feedback */
 @media (hover: none) or (pointer: coarse) {
   .glow-card:active {
-    transform: scale(0.985);
+    transform: scale(0.99);
   }
 }
 
 /* ==========================================================================
-   DESIGNER SWEEP BUTTON (.cyber-btn)
+   EXECUTIVE SERVICE CARD (Clean Dark Slate Hover Transition)
+   ========================================================================== */
+.service-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1.125rem;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.35s ease-out,
+              box-shadow 0.35s ease-out,
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .service-card:focus-within {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.2);
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* ==========================================================================
+   CLEAN ACTION BUTTON
    ========================================================================== */
 .cyber-btn {
   position: relative;
   overflow: hidden;
   touch-action: manipulation;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.2s ease-out;
-}
-
-.cyber-btn::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg, 
-    transparent, 
-    rgba(255, 255, 255, 0.25), 
-    transparent
-  );
-  transform: translate3d(-100%, 0, 0);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+              box-shadow 0.2s ease-out,
+              background-color 0.2s ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cyber-btn:hover {
     transform: translate3d(0, -1px, 0);
   }
-  .cyber-btn:hover::after {
-    transform: translate3d(100%, 0, 0);
-  }
 }
 
 @media (hover: none) or (pointer: coarse) {
   .cyber-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
   }
 }
 
 /* ==========================================================================
-   SCROLL REVEAL UTILITY (Silky 1.4-Second Fade-In, Zero Lag)
+   SCROLL REVEAL UTILITY (Smooth 1.4-Second Fade-In, Zero Lag)
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
               transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   backface-visibility: hidden;
 }
@@ -201,156 +192,25 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Micro Stagger Delays */
-.delay-1 { transition-delay: 60ms; }
-.delay-2 { transition-delay: 120ms; }
-.delay-3 { transition-delay: 180ms; }
-.delay-4 { transition-delay: 240ms; }
-.delay-5 { transition-delay: 300ms; }
-.delay-6 { transition-delay: 360ms; }
-.delay-7 { transition-delay: 420ms; }
-.delay-8 { transition-delay: 480ms; }
+.delay-1 { transition-delay: 50ms; }
+.delay-2 { transition-delay: 100ms; }
+.delay-3 { transition-delay: 150ms; }
+.delay-4 { transition-delay: 200ms; }
+.delay-5 { transition-delay: 250ms; }
+.delay-6 { transition-delay: 300ms; }
 
-/* ==========================================================================
-   WHAT I PROVIDE (SERVICES) LIGHTWEIGHT HOVER & 1.4s GLITTER BURST
-   ========================================================================== */
-
-/* Outer wrapper (overflow visible for particle burst) */
-.service-card-wrapper {
-  position: relative;
-  overflow: visible;
-}
-
-/* Card Body (Lightweight compositor properties only) */
-.service-card {
-  position: relative;
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  border-radius: 1.25rem;
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-  transition: border-color 1.4s ease-out,
-              box-shadow 1.4s ease-out,
-              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-}
-
-/* Card Hover Elevation & Glow */
-.service-card-wrapper:hover .service-card,
-.service-card-wrapper:focus-within .service-card {
-  border-color: rgba(59, 130, 246, 0.55);
-  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.15),
-              0 0 24px -4px rgba(59, 130, 246, 0.25);
-  transform: translate3d(0, -4px, 0);
-}
-
-/* --------------------------------------------------------------------------
-   Glitter & Sprinkles (1.4s Graceful Float, Zero CPU Load)
-   -------------------------------------------------------------------------- */
-.sprinkles-burst-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 30;
-}
-
-.glitter-particle {
-  position: absolute;
-  opacity: 0;
-  transform: translate3d(0, 0, 0) scale(0);
-  pointer-events: none;
-  transition: opacity 1.4s ease-out;
-}
-
-/* On Card Hover: trigger graceful 1.4s outward burst */
-.service-card-wrapper:hover .glitter-particle,
-.service-card-wrapper:focus-within .glitter-particle {
-  opacity: 0.95;
-}
-
-/* Gentle 1.4s Floating Outward Trajectories (Compositor Only) */
-@keyframes burstTLStarSlow {
-  0% { 
-    transform: translate3d(0, 0, 0) scale(0) rotate(0deg); 
-    opacity: 0; 
-  }
-  20% { 
-    opacity: 0.95; 
-  }
-  100% { 
-    transform: translate3d(-24px, -24px, 0) scale(1) rotate(-35deg); 
-    opacity: 0.9; 
-  }
-}
-
-@keyframes burstTRStarSlow {
-  0% { 
-    transform: translate3d(0, 0, 0) scale(0) rotate(0deg); 
-    opacity: 0; 
-  }
-  20% { 
-    opacity: 0.95; 
-  }
-  100% { 
-    transform: translate3d(24px, -24px, 0) scale(1) rotate(35deg); 
-    opacity: 0.9; 
-  }
-}
-
-@keyframes burstBRStarSlow {
-  0% { 
-    transform: translate3d(0, 0, 0) scale(0) rotate(0deg); 
-    opacity: 0; 
-  }
-  20% { 
-    opacity: 0.95; 
-  }
-  100% { 
-    transform: translate3d(24px, 24px, 0) scale(1) rotate(45deg); 
-    opacity: 0.9; 
-  }
-}
-
-@keyframes burstBLPillSlow {
-  0% { 
-    transform: translate3d(0, 0, 0) scale(0) rotate(0deg); 
-    opacity: 0; 
-  }
-  20% { 
-    opacity: 0.95; 
-  }
-  100% { 
-    transform: translate3d(-24px, 22px, 0) scale(1) rotate(-30deg); 
-    opacity: 0.9; 
-  }
-}
-
-/* Exact 1.4s Gentle Easing */
-.service-card-wrapper:hover .p-tl { 
-  animation: burstTLStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-}
-.service-card-wrapper:hover .p-tr { 
-  animation: burstTRStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-}
-.service-card-wrapper:hover .p-br { 
-  animation: burstBRStarSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-}
-.service-card-wrapper:hover .p-bl { 
-  animation: burstBLPillSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-}
-
-/* Beacon Pulse Animation */
+/* Subtle Availability Dot */
 @keyframes beaconPulse {
   0% {
     transform: scale(1);
-    opacity: 0.8;
+    opacity: 0.75;
   }
-  50% {
-    transform: scale(1.6);
+  70% {
+    transform: scale(1.7);
     opacity: 0;
   }
   100% {
-    transform: scale(1.6);
+    transform: scale(1.7);
     opacity: 0;
   }
 }
