@@ -8,8 +8,8 @@
   --surface-primary: #fffdf9;
   --surface-secondary: #ebe3d5;
   --ink-primary: #141413;
-  scrollbar-width: thin;
-  scrollbar-color: #2563eb #ebe3d5;
+  scrollbar-width: auto;
+  scrollbar-color: #2563eb transparent;
 }
 
 * {
@@ -22,7 +22,7 @@
    ========================================================================== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 4.75rem;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -42,28 +42,50 @@ body {
 }
 
 /* ==========================================================================
-   RETRO BLUE SCROLLBAR
+   TRANSPARENT, ANIMATED & 5PX THICKER (16px) RETRO BLUE SCROLLBAR
    ========================================================================== */
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 16px;
+  height: 16px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ebe3d5;
+  background: transparent;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2563eb;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 4px;
+  transition: background 0.25s ease, border-width 0.2s ease;
+}
+
+html.is-scrolling ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 45%, #2563eb 100%);
   border: 2px solid #141413;
+  background-clip: border-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 50%, #1e40af 100%);
+  border: 2px solid #141413;
+  background-clip: border-box;
+}
+
+::-webkit-scrollbar-thumb:active {
   background: #1d4ed8;
+  border: 2px solid #fbbf24;
+  background-clip: border-box;
 }
 
 /* ==========================================================================
-   WARM ARCHIVAL PAPER BACKGROUND & TYPOGRAPHY
+   WARM ARCHIVAL PAPER BACKGROUND & RETRO TYPOGRAPHY
    ========================================================================== */
 .light-ambient-bg {
   background-color: #f4efe6;
@@ -71,6 +93,13 @@ body {
 
 .retro-display {
   font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.pixel-retro {
+  font-family: 'Silkscreen', ui-monospace, 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 3px 3px 0px #2563eb;
 }
 
 /* ==========================================================================
@@ -81,8 +110,8 @@ body {
 }
 
 .interactive-touch {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 40px;
+  min-width: 40px;
   touch-action: manipulation;
 }
 

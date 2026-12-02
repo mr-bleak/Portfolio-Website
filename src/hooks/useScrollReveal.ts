@@ -1,15 +1,29 @@
 import { useEffect } from 'react';
 
 /**
- * Coordinates 60fps compositor-accelerated alternating left/right bounce reveals:
+ * Coordinates 60fps compositor-accelerated alternating left/right bounce reveals
+ * and animated scrollbar movement state:
  * - First section (.reveal-hero) triggers cleanly once the page finishes loading.
  * - Subsequent sections (.reveal-on-scroll) trigger on viewport intersection.
+ * - Adds `.is-scrolling` to <html> during scroll movement to animate the scrollbar thumb.
  */
 export function useScrollReveal() {
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let scrollTimer: ReturnType<typeof setTimeout> | undefined;
+    const handleScrollActivity = () => {
+      if (prefersReducedMotion) return;
+      document.documentElement.classList.add('is-scrolling');
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        document.documentElement.classList.remove('is-scrolling');
+      }, 220);
+    };
+
+    window.addEventListener('scroll', handleScrollActivity, { passive: true });
 
     const revealImmediate = (selector: string) => {
       document.querySelectorAll(selector).forEach((el) => {
@@ -19,7 +33,10 @@ export function useScrollReveal() {
 
     if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       revealImmediate('.reveal-hero, .reveal-on-scroll');
-      return;
+      return () => {
+        window.removeEventListener('scroll', handleScrollActivity);
+        if (scrollTimer) clearTimeout(scrollTimer);
+      };
     }
 
     let rafId1 = 0;
@@ -59,7 +76,9 @@ export function useScrollReveal() {
     scrollElements.forEach((el) => observer.observe(el));
 
     return () => {
+      window.removeEventListener('scroll', handleScrollActivity);
       window.removeEventListener('load', triggerHeroLoadAnimation);
+      if (scrollTimer) clearTimeout(scrollTimer);
       if (rafId1) window.cancelAnimationFrame(rafId1);
       if (rafId2) window.cancelAnimationFrame(rafId2);
       observer.disconnect();

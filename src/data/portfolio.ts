@@ -113,7 +113,36 @@ export const auditPromotionData: AuditPromotion = {
 };
 
 export const footerData = {
+  greetingTitle: 'Thanks for stopping by — let’s build something fast, clean & secure.',
+  greetingSubtitle:
+    'Whether you need a new business website, custom web app, or a passive security & SEO review for your existing site, reach out anytime.',
   brandTitle: 'Om Dohe',
   brandSubtitle: 'Web Developer',
   copyrightYear: '2026',
+  serviceSummaries: [
+    {
+      title: 'Business & Startup Websites',
+      summary: 'Custom, mobile-first websites engineered to convert visitors into clients.',
+    },
+    {
+      title: 'Personal Portfolio Websites',
+      summary: 'Clean digital profiles crafted to present your work and contact channels clearly.',
+    },
+    {
+      title: 'Full-Stack Web Applications',
+      summary: 'Complete React, Node.js, and PostgreSQL apps built around your daily workflows.',
+    },
+    {
+      title: 'UI Modernization & Hardening',
+      summary: 'Upgrading slow interfaces while securing forms, headers, and backend APIs.',
+    },
+    {
+      title: 'Passive Website Security Audits',
+      summary: 'Non-intrusive live site checks uncovering header, TLS, and exposure gaps safely.',
+    },
+    {
+      title: 'SEO & Speed Optimization',
+      summary: 'Technical SEO and Core Web Vitals tuning for stronger rankings and faster loads.',
+    },
+  ],
 };
