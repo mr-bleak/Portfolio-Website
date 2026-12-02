@@ -30,15 +30,15 @@ export const ServicesSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="min-h-[calc(100svh-5rem)] flex flex-col justify-center py-20 sm:py-28 lg:py-32 mb-20 sm:mb-28 lg:mb-36 relative overflow-x-clip scroll-mt-20"
-      aria-label="What I Provide — Websites, Web Apps, Security Audits and SEO"
+      className="min-h-[calc(100svh-5rem)] flex flex-col justify-start pt-12 pb-20 sm:pt-[68px] sm:pb-28 lg:pt-[76px] lg:pb-32 mb-20 sm:mb-28 lg:mb-36 relative overflow-x-clip scroll-mt-20"
+      aria-label="Services — Websites, Web Apps, Security Audits and SEO"
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
 
         {/* Section Title (Left -> Right) */}
         <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-10 sm:mb-14">
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
-            What I Provide
+            Services
           </h2>
           <p className="mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Custom websites, personal portfolios, and full-stack web applications—alongside Passive Website Security Audits and SEO optimization to keep existing sites fast, visible, and secure.
