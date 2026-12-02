@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { CustomScrollbar } from './components/layout/CustomScrollbar';
 import { HeroSection } from './components/sections/HeroSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { ContactSection } from './components/sections/ContactSection';
@@ -13,11 +14,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[#f4efe6] light-ambient-bg text-[#141413] selection:bg-blue-600/20 selection:text-blue-900 relative overflow-x-clip">
-      {/* Moving 35x35 Thin Black Grid Background */}
+      {/* Moving 35x35 RGB Gradient Grid Background */}
       <MovingGridBackground />
 
       {/* Crackers Animation Overlay on Any Button Click */}
       <CrackersBurst />
+
+      {/* Auto-Hide Scrollbar Strictly Bounded Between Navbar and Footer */}
+      <CustomScrollbar />
 
       {/* Main Content Layer */}
       <div className="relative z-10 flex-1 flex flex-col w-full">

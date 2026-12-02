@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 
 const CELL_SIZE = 35; // 20px increased by 75%
-const LINE_THICKNESS = 0.75 * 1.15; // 0.75px increased by 15%
+const LINE_THICKNESS = 0.75 * 1.15 * 1.25; // Previous 0.8625px increased by 25% (~1.078px)
 const DRIFT_SPEED_PX_PER_SEC = 22;
 
 /**
- * Lightweight 35px × 35px thin black grid background.
- * Moves diagonally from top-left to bottom-right without cursor zooming.
+ * Lightweight 35px × 35px grid background moving from top-left to bottom-right
+ * with a smooth, multi-stop RGB gradient stroke.
  */
 export const MovingGridBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -26,17 +26,34 @@ export const MovingGridBackground: React.FC = () => {
     let animationFrameId = 0;
     let lastTimestamp = performance.now();
     let driftOffset = 0;
+    let colorPhase = 0;
+
+    const buildSmoothRgbGradient = (phase: number) => {
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      const stops = 5;
+      for (let i = 0; i <= stops; i++) {
+        const stop = i / stops;
+        // Smooth continuous RGB wave across spectrum
+        const angle = (stop * Math.PI * 2) + phase;
+        const r = Math.round(127 + 115 * Math.sin(angle));
+        const g = Math.round(127 + 115 * Math.sin(angle + (Math.PI * 2) / 3));
+        const b = Math.round(127 + 115 * Math.sin(angle + (Math.PI * 4) / 3));
+        grad.addColorStop(stop, `rgba(${r}, ${g}, ${b}, 0.24)`);
+      }
+      return grad;
+    };
 
     const drawGrid = (deltaSec: number) => {
       ctx.clearRect(0, 0, width, height);
 
       if (!prefersReducedMotion) {
         driftOffset = (driftOffset + deltaSec * DRIFT_SPEED_PX_PER_SEC) % CELL_SIZE;
+        colorPhase = (colorPhase + deltaSec * 0.45) % (Math.PI * 2);
       }
 
       ctx.beginPath();
       ctx.lineWidth = LINE_THICKNESS;
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+      ctx.strokeStyle = buildSmoothRgbGradient(colorPhase);
 
       for (let gx = driftOffset - CELL_SIZE; gx <= width + CELL_SIZE; gx += CELL_SIZE) {
         ctx.moveTo(gx + 0.5, 0);
