@@ -5,7 +5,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { AntigravityParticles } from './components/AntigravityParticles';
+import { InteractiveGridBackground } from './components/InteractiveGridBackground';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
 export const App: React.FC = () => {
@@ -14,8 +14,8 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative overflow-x-clip">
-      {/* Interactive Antigravity / Google-style Cursor Particle Background */}
-      <AntigravityParticles />
+      {/* Interactive 20x20 Thin Black Grid Background (Expands at Cursor) */}
+      <InteractiveGridBackground />
 
       {/* Content Layer above Background Canvas */}
       <div className="relative z-10 flex-1 flex flex-col w-full">

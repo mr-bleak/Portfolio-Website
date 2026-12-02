@@ -1,12 +1,12 @@
 import React from 'react';
 import { servicesData, auditPromotionData, contactInfo } from '../data/portfolioData';
 import {
+  Globe,
+  UserCheck,
+  Layers,
+  Lock,
   ShieldAlert,
   Search,
-  Layout,
-  Server,
-  Lock,
-  Workflow,
   CheckCircle2,
   ArrowUpRight,
   MessageSquare,
@@ -14,12 +14,12 @@ import {
 } from 'lucide-react';
 
 const serviceIcons: Record<string, React.ElementType> = {
+  'service-business-websites': Globe,
+  'service-portfolios': UserCheck,
+  'service-webapps': Layers,
+  'service-hardening': Lock,
   'service-security-audit': ShieldAlert,
   'service-seo-optimization': Search,
-  'service-ui': Layout,
-  'service-backend': Server,
-  'service-auth-security': Lock,
-  'service-custom-apps': Workflow,
 };
 
 export const ServicesSection: React.FC = () => {
@@ -31,27 +31,27 @@ export const ServicesSection: React.FC = () => {
     <section
       id="services"
       className="py-12 sm:py-16 lg:py-24 border-b border-slate-200/70 relative"
-      aria-label="Services, Security Audits and SEO Optimization"
+      aria-label="What I Provide — Websites, Web Apps, Security Audits and SEO"
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
 
         {/* Section Title */}
         <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
           <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1.5">
-            Services &amp; Capabilities
+            What I Build &amp; Audit
           </p>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
             What I Provide
           </h2>
           <p className="mt-2 text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed">
-            End-to-end web engineering paired with Passive Website Security Audits and Technical SEO Optimization to protect your infrastructure and grow client conversions.
+            Custom websites, personal portfolios, and full-stack web applications—alongside Passive Website Security Audits and SEO optimization to keep existing sites fast, visible, and secure.
           </p>
         </div>
 
-        {/* 6 Clean Executive Service Cards (Smooth GPU Dark Slate Hover, Zero Visual Clutter) */}
+        {/* 6 Cohesive Service Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 mb-10 sm:mb-14">
           {servicesData.map((service, index) => {
-            const IconComponent = serviceIcons[service.id] || Layout;
+            const IconComponent = serviceIcons[service.id] || Globe;
             const delayClass = `delay-${(index % 6) + 1}`;
 
             return (
@@ -68,7 +68,7 @@ export const ServicesSection: React.FC = () => {
 
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
-                    {/* Category Tag */}
+                    {/* Category Badge */}
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span
                         className={`px-2.5 py-0.5 rounded-md text-[11px] font-semibold transition-colors duration-300 ${
@@ -97,7 +97,7 @@ export const ServicesSection: React.FC = () => {
                     </p>
                   </div>
 
-                  {/* Deliverables List */}
+                  {/* Key Outcomes */}
                   <div className="pt-3.5 border-t border-slate-100 group-hover:border-slate-800 space-y-2 transition-colors duration-300">
                     {service.highlights.map((highlight, idx) => (
                       <div
@@ -115,7 +115,7 @@ export const ServicesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Client-Attraction Promotion: Passive Security Audit & SEO Review */}
+        {/* Client-Attraction Banner: Passive Website Security Audit & SEO Review */}
         <div className="reveal-on-scroll delay-2 rounded-2xl bg-slate-900 text-white p-6 sm:p-8 lg:p-10 shadow-lg border border-slate-800">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
@@ -150,7 +150,7 @@ export const ServicesSection: React.FC = () => {
                 className="cyber-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm interactive-touch"
               >
                 <MessageSquare className="w-4 h-4 shrink-0" />
-                <span>Request Audit on WhatsApp</span>
+                <span>Send Site on WhatsApp</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
 
@@ -161,7 +161,7 @@ export const ServicesSection: React.FC = () => {
                 className="cyber-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-sm interactive-touch"
               >
                 <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>Send Site URL via Email</span>
+                <span>Email Your Site URL</span>
               </a>
             </div>
           </div>

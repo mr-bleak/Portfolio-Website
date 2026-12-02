@@ -13,106 +13,100 @@ export const contactInfo: ContactInfo = {
   phoneDisplay: '+91 92261 16816',
   linkedIn: 'https://www.linkedin.com/in/om-dohe-947435369',
   whatsAppNumber: '919226116816',
-  whatsAppPreFill: 'Hi Om, I checked out your portfolio and would like to discuss a project or website audit.',
+  whatsAppPreFill: 'Hi Om, I visited your portfolio and would like to discuss a website project or audit.',
 };
 
 export const heroBioParagraphs = [
-  'I build fast, responsive, and secure websites and full-stack web applications for businesses, startups, and personal brands.',
-  'Alongside end-to-end development, I help clients safeguard their web presence and grow organic traffic through Passive Website Security Audits and Technical SEO Optimization.',
+  'I design and engineer fast, responsive websites, custom web applications, and personal portfolios tailored for businesses, startups, and professionals.',
+  'Beyond building from scratch, I help website owners safeguard their live platforms and grow search traffic through Passive Website Security Audits and Technical SEO Optimization.',
 ];
 
 export const servicesData: ServiceOffering[] = [
+  {
+    id: 'service-business-websites',
+    title: 'Business & Startup Websites',
+    category: 'Websites',
+    description:
+      'Conversion-focused websites and landing pages engineered for speed, mobile responsiveness, and clear brand credibility that turns visitors into inquiries.',
+    highlights: [
+      'Custom layout tailored to your brand & goals',
+      'Mobile-first speed across Android & desktop',
+      'Clear structure built to convert client traffic',
+    ],
+  },
+  {
+    id: 'service-portfolios',
+    title: 'Personal Portfolio Websites',
+    category: 'Portfolios',
+    description:
+      'Clean, distinctive personal websites crafted for founders, specialists, and professionals who want to present their expertise and contact options effortlessly.',
+    highlights: [
+      'Minimal, uncluttered editorial presentation',
+      'Instant WhatsApp, Email & LinkedIn contact flows',
+      'Lightweight pages with fast initial load',
+    ],
+  },
+  {
+    id: 'service-webapps',
+    title: 'Full-Stack Web Applications',
+    category: 'Web Apps',
+    description:
+      'Complete frontend interfaces and backend systems built with React, TypeScript, Node.js, and PostgreSQL for dashboards, client portals, and custom workflows.',
+    highlights: [
+      'Responsive UI paired with structured REST APIs',
+      'Reliable database modeling & authentication',
+      'Purpose-built features for business operations',
+    ],
+  },
+  {
+    id: 'service-hardening',
+    title: 'UI Modernization & Hardening',
+    category: 'Engineering',
+    description:
+      'Upgrading slow or outdated sites into smooth, modern interfaces while protecting forms, APIs, and headers against common web vulnerabilities.',
+    highlights: [
+      'Smooth 60fps UI polish & mobile ergonomics',
+      'Strict input validation, CORS & rate limiting',
+      'Clean, maintainable TypeScript codebases',
+    ],
+  },
   {
     id: 'service-security-audit',
     title: 'Passive Website Security Audits',
     category: 'Security Audit',
     featured: true,
     description:
-      'Non-intrusive assessment of your live website to uncover exposed HTTP headers, weak CSP/CORS rules, SSL/TLS gaps, and public security risks with zero downtime.',
+      'A safe, non-intrusive inspection of your live website to uncover weak HTTP headers, CSP/CORS misconfigurations, SSL/TLS gaps, and exposed risks with zero downtime.',
     highlights: [
-      'Non-intrusive passive inspection (zero disruption)',
-      'Security header, CSP, CORS & TLS/HTTPS review',
-      'Public exposure & OWASP baseline findings',
-      'Clear remediation checklist for your dev team',
+      '100% passive assessment safe for live sites',
+      'Security header, CSP, CORS & HTTPS check',
+      'Clear, prioritized remediation checklist',
     ],
   },
   {
     id: 'service-seo-optimization',
-    title: 'SEO & Performance Optimization',
+    title: 'SEO & Speed Optimization',
     category: 'SEO & Growth',
     featured: true,
     description:
-      'Technical SEO tuning, semantic HTML structure, metadata optimization, and Core Web Vitals improvements to strengthen Google rankings and attract qualified clients.',
+      'Technical SEO and Core Web Vitals improvements that make your website easier for Google to index, faster to load on mobile, and stronger at attracting clients.',
     highlights: [
-      'Technical SEO audit & crawlability fixes',
-      'Core Web Vitals & mobile speed optimization',
-      'Structured meta, Open Graph & canonical setup',
-      'Search-intent landing page structure',
-    ],
-  },
-  {
-    id: 'service-ui',
-    title: 'Modern UI & Frontend Engineering',
-    category: 'Frontend',
-    description:
-      'Clean, conversion-focused interfaces built with React 19 and TypeScript, tailored for clarity, accessibility, and fast performance across desktop and Android.',
-    highlights: [
-      'Mobile-first responsive layouts',
-      'Accessible, component-driven React architecture',
-      'Fast asset loading and zero layout shift',
-      'Refined typography and intuitive navigation',
-    ],
-  },
-  {
-    id: 'service-backend',
-    title: 'Backend & API Architecture',
-    category: 'Architecture',
-    description:
-      'Reliable server-side systems and modular APIs designed for clean maintainability, low latency, and predictable scaling.',
-    highlights: [
-      'Modular REST APIs with strict schema validation',
-      'PostgreSQL schema design & query indexing',
-      'Asynchronous processing & caching patterns',
-      'Clean error handling & observability',
-    ],
-  },
-  {
-    id: 'service-auth-security',
-    title: 'Backend Hardening & Auth',
-    category: 'Security',
-    description:
-      'Defensive backend engineering implementing rate limiting, input sanitization, OWASP Top 10 protections, and role-based access control.',
-    highlights: [
-      'OWASP Top 10 defensive controls',
-      'Rate limiting, CORS & Helmet security headers',
-      'Row-Level Security (RLS) & JWT rotation',
-      'Input sanitization against injection flaws',
-    ],
-  },
-  {
-    id: 'service-custom-apps',
-    title: 'Custom Business Software',
-    category: 'Custom Apps',
-    description:
-      'Purpose-built web applications, internal admin dashboards, and workflow automation systems engineered around your exact business processes.',
-    highlights: [
-      'Custom operations & client portals',
-      'End-to-end workflow automation',
-      'Third-party API & service integrations',
-      'Maintainable TypeScript codebases',
+      'Semantic HTML, canonical & Open Graph setup',
+      'Core Web Vitals & mobile speed tuning',
+      'Search-friendly structure for organic growth',
     ],
   },
 ];
 
 export const auditPromotionData: AuditPromotion = {
-  eyebrow: 'Client Growth & Protection',
-  title: 'Passive Website Security Audit & SEO Review',
+  eyebrow: 'Already Have a Live Website?',
+  title: 'Request a Passive Website Security Audit & SEO Review',
   description:
-    'Already running a business website? Identify silent security gaps and search-ranking bottlenecks before they cost you traffic or client trust—assessed passively with zero impact on your live site.',
+    'Share your website URL for a non-intrusive inspection covering security headers, TLS/HTTPS configuration, public exposure risks, and technical SEO improvements—with zero impact on your live traffic.',
   deliverables: [
-    'HTTP Security Headers, CSP, CORS & SSL/TLS Posture',
-    'Publicly Exposed Misconfigurations & Leak Checks',
-    'Technical SEO, Metadata, Crawlability & Core Web Vitals',
+    'Security Headers, CSP, CORS & TLS Posture',
+    'Non-Intrusive Public Exposure & Risk Check',
+    'Technical SEO, Metadata & Speed Review',
   ],
   ctaWhatsAppText:
     'Hi Om, I would like to request a Passive Website Security Audit and SEO review for my website.',
