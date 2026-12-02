@@ -1,5 +1,5 @@
 import React from 'react';
-import { footerData, contactInfo } from '../data/portfolioData';
+import { footerData, contactInfo } from '../../data/portfolio';
 import { ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="border-t-2 border-[#141413] bg-[#f4efe6] pt-8 pb-24 md:pb-8">
+    <footer className="bg-[#f4efe6] py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-5">
 

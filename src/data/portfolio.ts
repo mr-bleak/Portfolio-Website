@@ -6,7 +6,7 @@ import {
 
 export const contactInfo: ContactInfo = {
   fullName: 'Om Dohe',
-  role: 'Web Technologies Specialist & Full-Stack Builder',
+  role: 'Web Developer',
   canonicalUrl: 'https://omdohe.dev/',
   email: 'omdohe3174@gmail.com',
   phone: '+91 92261 16816',
@@ -99,7 +99,7 @@ export const servicesData: ServiceOffering[] = [
 ];
 
 export const auditPromotionData: AuditPromotion = {
-  eyebrow: 'Already Have a Live Website?',
+  eyebrow: 'Website Audit & SEO Review',
   title: 'Request a Passive Website Security Audit & SEO Review',
   description:
     'Share your website URL for a non-intrusive inspection covering security headers, TLS/HTTPS configuration, public exposure risks, and technical SEO improvements—with zero impact on your live traffic.',
@@ -114,6 +114,6 @@ export const auditPromotionData: AuditPromotion = {
 
 export const footerData = {
   brandTitle: 'Om Dohe',
-  brandSubtitle: 'Web Technologies Specialist & Full-Stack Builder',
+  brandSubtitle: 'Web Developer',
   copyrightYear: '2026',
 };

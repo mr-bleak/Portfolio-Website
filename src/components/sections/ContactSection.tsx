@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { contactInfo } from '../data/portfolioData';
+import { contactInfo } from '../../data/portfolio';
 import {
   MessageSquare,
   Phone,
@@ -51,11 +51,8 @@ export const ContactSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
 
-        {/* Retro Section Header */}
+        {/* Retro Section Header (No small indicator box) */}
         <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
-          <span className="inline-block px-2.5 py-1 bg-[#ebe3d5] border-2 border-[#141413] text-[11px] font-mono font-bold text-[#141413] uppercase tracking-wider mb-3">
-            Contact // Direct Channels
-          </span>
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Contact me
           </h2>
@@ -64,28 +61,20 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Retro 2x2 Direct Contact Grid */}
+        {/* Retro 2x2 Direct Contact Grid (No internal horizontal lines or channel tag boxes) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
 
           {/* 1. WhatsApp */}
           <div className="reveal-on-scroll delay-1 glow-card p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-[#dcfce7] px-2 py-0.5 border border-[#141413]">
-                  Channel 01 // Instant
-                </span>
+            <div className="flex items-start gap-4 mb-5">
+              <div className="w-11 h-11 bg-[#dcfce7] border-2 border-[#141413] text-emerald-800 flex items-center justify-center shrink-0">
+                <MessageSquare className="w-5 h-5" />
               </div>
-
-              <div className="flex items-start gap-4 mb-5">
-                <div className="w-11 h-11 bg-[#dcfce7] border-2 border-[#141413] text-emerald-800 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="retro-display text-xl font-bold text-[#141413]">WhatsApp</h3>
-                  <p className="text-xs sm:text-sm text-[#27272a] mt-1">
-                    Quickest channel for project discussions, website audit requests, and scoping.
-                  </p>
-                </div>
+              <div>
+                <h3 className="retro-display text-xl font-bold text-[#141413]">WhatsApp</h3>
+                <p className="text-xs sm:text-sm text-[#27272a] mt-1">
+                  Quickest channel for project discussions, website audit requests, and scoping.
+                </p>
               </div>
             </div>
 
@@ -103,12 +92,6 @@ export const ContactSection: React.FC = () => {
           {/* 2. Email */}
           <div className="reveal-on-scroll delay-2 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-800 bg-[#dbeafe] px-2 py-0.5 border border-[#141413]">
-                  Channel 02 // Email
-                </span>
-              </div>
-
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#dbeafe] border-2 border-[#141413] text-blue-800 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
@@ -158,12 +141,6 @@ export const ContactSection: React.FC = () => {
           {/* 3. Phone */}
           <div className="reveal-on-scroll delay-3 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413] bg-[#fef3c7] px-2 py-0.5 border border-[#141413]">
-                  Channel 03 // Voice
-                </span>
-              </div>
-
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#fef3c7] border-2 border-[#141413] text-[#141413] flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
@@ -213,12 +190,6 @@ export const ContactSection: React.FC = () => {
           {/* 4. LinkedIn */}
           <div className="reveal-on-scroll delay-4 glow-card p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#141413]">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-900 bg-[#e0f2fe] px-2 py-0.5 border border-[#141413]">
-                  Channel 04 // Network
-                </span>
-              </div>
-
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#e0f2fe] border-2 border-[#141413] text-[#0077b5] flex items-center justify-center shrink-0">
                   <LinkedInIcon className="w-5 h-5" />

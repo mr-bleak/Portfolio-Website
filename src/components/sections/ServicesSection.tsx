@@ -1,5 +1,5 @@
 import React from 'react';
-import { servicesData, auditPromotionData, contactInfo } from '../data/portfolioData';
+import { servicesData, auditPromotionData, contactInfo } from '../../data/portfolio';
 import {
   Globe,
   UserCheck,
@@ -30,16 +30,13 @@ export const ServicesSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 lg:py-24 border-b-2 border-[#141413] relative"
+      className="py-12 sm:py-16 lg:py-24 relative"
       aria-label="What I Provide — Websites, Web Apps, Security Audits and SEO"
     >
       <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
 
-        {/* Retro Section Title */}
+        {/* Retro Section Title (No small indicator box) */}
         <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
-          <span className="inline-block px-2.5 py-1 bg-[#ebe3d5] border-2 border-[#141413] text-[11px] font-mono font-bold text-[#141413] uppercase tracking-wider mb-3">
-            Services // What I Build &amp; Audit
-          </span>
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             What I Provide
           </h2>
@@ -48,7 +45,7 @@ export const ServicesSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 6 Retro Service Cards */}
+        {/* 6 Retro Service Cards (No internal horizontal lines) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 mb-10 sm:mb-14">
           {servicesData.map((service, index) => {
             const IconComponent = serviceIcons[service.id] || Globe;
@@ -68,22 +65,6 @@ export const ServicesSection: React.FC = () => {
 
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
-                    {/* Retro Card Header Strip */}
-                    <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-[#141413] group-hover:border-zinc-700 transition-colors duration-300">
-                      <span
-                        className={`px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider border-2 border-[#141413] transition-colors duration-300 ${
-                          service.featured
-                            ? 'bg-[#fef3c7] text-[#141413] group-hover:bg-amber-400 group-hover:border-amber-300'
-                            : 'bg-[#ebe3d5] text-[#141413] group-hover:bg-zinc-800 group-hover:text-[#f4efe6] group-hover:border-zinc-600'
-                        }`}
-                      >
-                        {service.category}
-                      </span>
-                      <span className="text-[11px] font-mono font-bold text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
-                        0{index + 1}
-                      </span>
-                    </div>
-
                     {/* Icon & Title */}
                     <div className="flex items-start gap-3.5 mb-3">
                       <div className="w-10 h-10 bg-[#ebe3d5] border-2 border-[#141413] flex items-center justify-center text-[#141413] shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-400 transition-colors duration-300">
@@ -101,7 +82,7 @@ export const ServicesSection: React.FC = () => {
                   </div>
 
                   {/* Key Deliverables */}
-                  <div className="pt-3.5 border-t-2 border-dashed border-zinc-300 group-hover:border-zinc-700 space-y-2 transition-colors duration-300">
+                  <div className="space-y-2">
                     {service.highlights.map((highlight, idx) => (
                       <div
                         key={idx}
@@ -118,13 +99,13 @@ export const ServicesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Retro Dark Terminal Promotion Card: Passive Security Audit & SEO Review */}
+        {/* Client-Attraction Banner: Passive Website Security Audit & SEO Review */}
         <div className="reveal-on-scroll delay-2 bg-[#141413] text-[#f4efe6] border-2 border-[#141413] shadow-[7px_7px_0_#2563eb] p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
-              <span className="inline-block px-3 py-1 bg-[#fef3c7] border-2 border-[#f4efe6] text-[#141413] text-[11px] font-mono font-bold uppercase tracking-wider">
+              <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
                 {auditPromotionData.eyebrow}
-              </span>
+              </p>
               <h3 className="retro-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f4efe6]">
                 {auditPromotionData.title}
               </h3>

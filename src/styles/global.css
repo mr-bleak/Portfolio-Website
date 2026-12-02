@@ -8,7 +8,6 @@
   --surface-primary: #fffdf9;
   --surface-secondary: #ebe3d5;
   --ink-primary: #141413;
-  --accent-blue: #1d4ed8;
   scrollbar-width: thin;
   scrollbar-color: #2563eb #ebe3d5;
 }
@@ -52,7 +51,6 @@ body {
 
 ::-webkit-scrollbar-track {
   background: #ebe3d5;
-  border-left: 2px solid #141413;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -65,7 +63,7 @@ body {
 }
 
 /* ==========================================================================
-   WARM ARCHIVAL PAPER BACKGROUND
+   WARM ARCHIVAL PAPER BACKGROUND & TYPOGRAPHY
    ========================================================================== */
 .light-ambient-bg {
   background-color: #f4efe6;
@@ -76,11 +74,10 @@ body {
 }
 
 /* ==========================================================================
-   RETRO HEADER BAR
+   MINIMAL RETRO TOP BAR (No horizontal divider line)
    ========================================================================== */
 .mobile-safe-glass {
-  background-color: #f4efe6;
-  border-bottom: 2px solid #141413;
+  background-color: rgba(244, 239, 230, 0.94);
 }
 
 .interactive-touch {
@@ -117,7 +114,7 @@ body {
 }
 
 /* ==========================================================================
-   RETRO SERVICE CARD (Warm Paper -> Deep Charcoal Ink on Hover)
+   RETRO SERVICE CARD
    ========================================================================== */
 .service-card {
   position: relative;
@@ -171,7 +168,7 @@ body {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL UTILITY (Smooth 1.4-Second Fade-In, Zero Lag)
+   SCROLL REVEAL UTILITY (1.4-Second Smooth Fade-In)
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
@@ -193,27 +190,6 @@ body {
 .delay-5 { transition-delay: 250ms; }
 .delay-6 { transition-delay: 300ms; }
 
-/* Subtle Status Pulse */
-@keyframes beaconPulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-
-.beacon-ring {
-  animation: beaconPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}
-
-/* Respect Reduced Motion Rule */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

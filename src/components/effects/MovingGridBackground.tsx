@@ -6,9 +6,9 @@ const DRIFT_SPEED_PX_PER_SEC = 22;
 
 /**
  * Lightweight 35px × 35px thin black grid background.
- * Continuously moves diagonally from top-left to bottom-right with zero cursor zoom.
+ * Moves diagonally from top-left to bottom-right without cursor zooming.
  */
-export const InteractiveGridBackground: React.FC = () => {
+export const MovingGridBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -38,13 +38,11 @@ export const InteractiveGridBackground: React.FC = () => {
       ctx.lineWidth = LINE_THICKNESS;
       ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
 
-      // Vertical 35px lines drifting left -> right
       for (let gx = driftOffset - CELL_SIZE; gx <= width + CELL_SIZE; gx += CELL_SIZE) {
         ctx.moveTo(gx + 0.5, 0);
         ctx.lineTo(gx + 0.5, height);
       }
 
-      // Horizontal 35px lines drifting top -> bottom
       for (let gy = driftOffset - CELL_SIZE; gy <= height + CELL_SIZE; gy += CELL_SIZE) {
         ctx.moveTo(0, gy + 0.5);
         ctx.lineTo(width, gy + 0.5);
