@@ -14,7 +14,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-background light-ambient-bg text-slate-800 selection:bg-blue-600/15 selection:text-blue-700 relative overflow-x-clip">
-      {/* Interactive 20x20 Thin Black Grid Background (Expands at Cursor) */}
+      {/* Interactive 35x35 Thin Black Grid Background (Drifts Top-Left -> Bottom-Right, Expands at Cursor) */}
       <InteractiveGridBackground />
 
       {/* Content Layer above Background Canvas */}

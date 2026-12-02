@@ -1,14 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 
-const CELL_SIZE = 20;
-const FOCUS_RADIUS = 165;
+const CELL_SIZE = 35; // 20px increased by 75% (20 * 1.75 = 35px)
+const LINE_THICKNESS = 0.75 * 1.15; // 0.75px increased by 15% (0.8625px)
+const FOCUS_RADIUS = 185;
 const EXPANSION_BOOST = 0.85;
 const SAMPLE_STEP = 10;
+const DRIFT_SPEED_PX_PER_SEC = 22;
 
 /**
- * Lightweight 20px × 20px thin black grid background.
- * Grid cells smoothly expand in size around the cursor focus position at 60fps.
- * Renders a single static grid frame on touch devices and reduced-motion modes.
+ * Lightweight 35px × 35px thin black grid background.
+ * Continuously animates diagonally from top-left to bottom-right,
+ * while grid boxes expand in size around the cursor focus position.
  */
 export const InteractiveGridBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -27,6 +29,8 @@ export const InteractiveGridBackground: React.FC = () => {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let animationFrameId = 0;
+    let lastTimestamp = performance.now();
+    let driftOffset = 0;
 
     const cursor = {
       x: width * 0.5,
@@ -53,10 +57,14 @@ export const InteractiveGridBackground: React.FC = () => {
       return [px + dx * scaleOffset + 0.5, py + dy * scaleOffset + 0.5];
     };
 
-    const drawGrid = (interactive: boolean) => {
+    const drawGrid = (interactive: boolean, deltaSec: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      if (interactive) {
+      if (!prefersReducedMotion) {
+        driftOffset = (driftOffset + deltaSec * DRIFT_SPEED_PX_PER_SEC) % CELL_SIZE;
+      }
+
+      if (interactive && isFinePointer) {
         cursor.x += (cursor.targetX - cursor.x) * 0.16;
         cursor.y += (cursor.targetY - cursor.y) * 0.16;
         cursor.strength += ((cursor.active ? 1 : 0) - cursor.strength) * 0.1;
@@ -64,10 +72,10 @@ export const InteractiveGridBackground: React.FC = () => {
         cursor.strength = 0;
       }
 
-      const hasWarp = interactive && cursor.strength > 0.005;
+      const hasWarp = interactive && isFinePointer && cursor.strength > 0.005;
 
       ctx.beginPath();
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = LINE_THICKNESS;
 
       if (hasWarp) {
         const grad = ctx.createRadialGradient(
@@ -78,12 +86,12 @@ export const InteractiveGridBackground: React.FC = () => {
           cursor.y,
           FOCUS_RADIUS
         );
-        grad.addColorStop(0, `rgba(0, 0, 0, ${(0.085 + 0.2 * cursor.strength).toFixed(3)})`);
-        grad.addColorStop(0.65, `rgba(0, 0, 0, ${(0.085 + 0.08 * cursor.strength).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0.085)');
+        grad.addColorStop(0, `rgba(0, 0, 0, ${(0.095 + 0.21 * cursor.strength).toFixed(3)})`);
+        grad.addColorStop(0.65, `rgba(0, 0, 0, ${(0.095 + 0.08 * cursor.strength).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0.095)');
         ctx.strokeStyle = grad;
       } else {
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.085)';
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.095)';
       }
 
       const yMin = hasWarp
@@ -100,8 +108,8 @@ export const InteractiveGridBackground: React.FC = () => {
         ? Math.min(width, Math.ceil((cursor.x + FOCUS_RADIUS) / SAMPLE_STEP) * SAMPLE_STEP)
         : 0;
 
-      // Vertical 20px grid lines
-      for (let gx = 0; gx <= width; gx += CELL_SIZE) {
+      // Vertical 35px grid lines drifting left -> right
+      for (let gx = driftOffset - CELL_SIZE; gx <= width + CELL_SIZE; gx += CELL_SIZE) {
         if (!hasWarp || Math.abs(gx - cursor.x) >= FOCUS_RADIUS) {
           ctx.moveTo(gx + 0.5, 0);
           ctx.lineTo(gx + 0.5, height);
@@ -120,8 +128,8 @@ export const InteractiveGridBackground: React.FC = () => {
         }
       }
 
-      // Horizontal 20px grid lines
-      for (let gy = 0; gy <= height; gy += CELL_SIZE) {
+      // Horizontal 35px grid lines drifting top -> bottom
+      for (let gy = driftOffset - CELL_SIZE; gy <= height + CELL_SIZE; gy += CELL_SIZE) {
         if (!hasWarp || Math.abs(gy - cursor.y) >= FOCUS_RADIUS) {
           ctx.moveTo(0, gy + 0.5);
           ctx.lineTo(width, gy + 0.5);
@@ -154,14 +162,17 @@ export const InteractiveGridBackground: React.FC = () => {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      if (prefersReducedMotion || !isFinePointer) {
-        drawGrid(false);
+      if (prefersReducedMotion) {
+        drawGrid(false, 0);
       }
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const deltaSec = Math.min((now - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = now;
+
       if (!document.hidden) {
-        drawGrid(true);
+        drawGrid(true, deltaSec);
       }
       animationFrameId = window.requestAnimationFrame(tick);
     };
@@ -177,7 +188,8 @@ export const InteractiveGridBackground: React.FC = () => {
     };
 
     const handleVisibilityChange = () => {
-      if (!document.hidden && isFinePointer && !prefersReducedMotion && !animationFrameId) {
+      if (!document.hidden && !prefersReducedMotion && !animationFrameId) {
+        lastTimestamp = performance.now();
         animationFrameId = window.requestAnimationFrame(tick);
       } else if (document.hidden && animationFrameId) {
         window.cancelAnimationFrame(animationFrameId);
@@ -193,6 +205,10 @@ export const InteractiveGridBackground: React.FC = () => {
     if (isFinePointer && !prefersReducedMotion) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
       document.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    }
+
+    if (!prefersReducedMotion) {
+      lastTimestamp = performance.now();
       animationFrameId = window.requestAnimationFrame(tick);
     }
 
