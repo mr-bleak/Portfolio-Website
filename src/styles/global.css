@@ -22,7 +22,7 @@
    ========================================================================== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -74,10 +74,10 @@ body {
 }
 
 /* ==========================================================================
-   MINIMAL RETRO TOP BAR (No horizontal divider line)
+   BLACK RETRO HEADER BAR (Matches Footer)
    ========================================================================== */
 .mobile-safe-glass {
-  background-color: rgba(244, 239, 230, 0.94);
+  background-color: #141413;
 }
 
 .interactive-touch {
@@ -168,27 +168,41 @@ body {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL UTILITY (1.4-Second Smooth Fade-In)
+   ALTERNATING LEFT <-> RIGHT REVEAL WITH 0.5s FADE & ARRIVAL BOUNCE
    ========================================================================== */
+.reveal-hero,
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   backface-visibility: hidden;
+  transition: opacity 0.5s ease-out,
+              transform 0.72s cubic-bezier(0.22, 1.45, 0.36, 1);
 }
 
+.reveal-left {
+  transform: translate3d(-44px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(44px, 0, 0);
+}
+
+.reveal-hero:not(.reveal-left):not(.reveal-right),
+.reveal-on-scroll:not(.reveal-left):not(.reveal-right) {
+  transform: translate3d(-44px, 0, 0);
+}
+
+.reveal-hero.is-revealed,
 .reveal-on-scroll.is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-.delay-1 { transition-delay: 50ms; }
-.delay-2 { transition-delay: 100ms; }
-.delay-3 { transition-delay: 150ms; }
-.delay-4 { transition-delay: 200ms; }
-.delay-5 { transition-delay: 250ms; }
-.delay-6 { transition-delay: 300ms; }
+.delay-1 { transition-delay: 40ms; }
+.delay-2 { transition-delay: 110ms; }
+.delay-3 { transition-delay: 180ms; }
+.delay-4 { transition-delay: 250ms; }
+.delay-5 { transition-delay: 320ms; }
+.delay-6 { transition-delay: 390ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

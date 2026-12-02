@@ -30,32 +30,33 @@ export const ServicesSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 lg:py-24 relative"
+      className="min-h-[calc(100svh-5rem)] flex flex-col justify-center py-20 sm:py-28 lg:py-32 mb-20 sm:mb-28 lg:mb-36 relative overflow-x-clip scroll-mt-20"
       aria-label="What I Provide — Websites, Web Apps, Security Audits and SEO"
     >
-      <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
 
-        {/* Retro Section Title (No small indicator box) */}
-        <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
+        {/* Section Title (Left -> Right) */}
+        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-10 sm:mb-14">
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             What I Provide
           </h2>
-          <p className="mt-2.5 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Custom websites, personal portfolios, and full-stack web applications—alongside Passive Website Security Audits and SEO optimization to keep existing sites fast, visible, and secure.
           </p>
         </div>
 
-        {/* 6 Retro Service Cards (No internal horizontal lines) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 mb-10 sm:mb-14">
+        {/* 6 Retro Service Cards (Strictly Alternating Right <-> Left Bounce) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12 sm:mb-16">
           {servicesData.map((service, index) => {
             const IconComponent = serviceIcons[service.id] || Globe;
-            const delayClass = `delay-${(index % 6) + 1}`;
+            const directionClass = index % 2 === 0 ? 'reveal-right' : 'reveal-left';
+            const delayClass = `delay-${(index % 3) + 1}`;
 
             return (
-              <div
+              <article
                 key={service.id}
                 tabIndex={0}
-                className={`reveal-on-scroll ${delayClass} service-card group p-5 sm:p-6 flex flex-col justify-between relative focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600`}
+                className={`reveal-on-scroll ${directionClass} ${delayClass} service-card group p-6 sm:p-7 flex flex-col justify-between relative focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600`}
               >
                 {/* Retro Dark Ink Hover Layer */}
                 <div
@@ -65,8 +66,7 @@ export const ServicesSection: React.FC = () => {
 
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
-                    {/* Icon & Title */}
-                    <div className="flex items-start gap-3.5 mb-3">
+                    <div className="flex items-start gap-3.5 mb-3.5">
                       <div className="w-10 h-10 bg-[#ebe3d5] border-2 border-[#141413] flex items-center justify-center text-[#141413] shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-400 transition-colors duration-300">
                         <IconComponent className="w-5 h-5" />
                       </div>
@@ -75,13 +75,11 @@ export const ServicesSection: React.FC = () => {
                       </h3>
                     </div>
 
-                    {/* Description */}
                     <p className="text-[#27272a] group-hover:text-zinc-300 text-xs sm:text-sm leading-relaxed mb-5 transition-colors duration-300">
                       {service.description}
                     </p>
                   </div>
 
-                  {/* Key Deliverables */}
                   <div className="space-y-2">
                     {service.highlights.map((highlight, idx) => (
                       <div
@@ -94,13 +92,13 @@ export const ServicesSection: React.FC = () => {
                     ))}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        {/* Client-Attraction Banner: Passive Website Security Audit & SEO Review */}
-        <div className="reveal-on-scroll delay-2 bg-[#141413] text-[#f4efe6] border-2 border-[#141413] shadow-[7px_7px_0_#2563eb] p-6 sm:p-8 lg:p-10">
+        {/* Client-Attraction Banner (Right -> Left Bounce) */}
+        <div className="reveal-on-scroll reveal-right delay-2 bg-[#141413] text-[#f4efe6] border-2 border-[#141413] shadow-[7px_7px_0_#2563eb] p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">

@@ -46,27 +46,27 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-12 sm:py-16 lg:py-24 relative"
+      className="min-h-[calc(100svh-5rem)] flex flex-col justify-center py-20 sm:py-28 lg:py-32 mb-12 sm:mb-20 relative overflow-x-clip scroll-mt-20"
       aria-label="Contact Om Dohe"
     >
-      <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
 
-        {/* Retro Section Header (No small indicator box) */}
-        <div className="reveal-on-scroll delay-1 max-w-3xl mb-8 sm:mb-12">
+        {/* Section Header (Left -> Right) */}
+        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-10 sm:mb-14">
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Contact me
           </h2>
-          <p className="mt-2.5 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Available for web development, Passive Website Security Audits, and SEO optimization projects. Reach out directly through your preferred channel.
           </p>
         </div>
 
-        {/* Retro 2x2 Direct Contact Grid (No internal horizontal lines or channel tag boxes) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        {/* Retro 2x2 Direct Contact Grid (Alternating Right <-> Left Bounce) */}
+        <address className="not-italic grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 
-          {/* 1. WhatsApp */}
-          <div className="reveal-on-scroll delay-1 glow-card p-5 sm:p-6 flex flex-col justify-between">
-            <div className="flex items-start gap-4 mb-5">
+          {/* 1. WhatsApp (Right -> Left) */}
+          <div className="reveal-on-scroll reveal-right delay-1 glow-card p-6 sm:p-7 flex flex-col justify-between">
+            <div className="flex items-start gap-4 mb-6">
               <div className="w-11 h-11 bg-[#dcfce7] border-2 border-[#141413] text-emerald-800 flex items-center justify-center shrink-0">
                 <MessageSquare className="w-5 h-5" />
               </div>
@@ -89,8 +89,8 @@ export const ContactSection: React.FC = () => {
             </a>
           </div>
 
-          {/* 2. Email */}
-          <div className="reveal-on-scroll delay-2 glow-card p-5 sm:p-6 flex flex-col justify-between">
+          {/* 2. Email (Left -> Right) */}
+          <div className="reveal-on-scroll reveal-left delay-2 glow-card p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#dbeafe] border-2 border-[#141413] text-blue-800 flex items-center justify-center shrink-0">
@@ -138,8 +138,8 @@ export const ContactSection: React.FC = () => {
             </a>
           </div>
 
-          {/* 3. Phone */}
-          <div className="reveal-on-scroll delay-3 glow-card p-5 sm:p-6 flex flex-col justify-between">
+          {/* 3. Phone (Right -> Left) */}
+          <div className="reveal-on-scroll reveal-right delay-3 glow-card p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#fef3c7] border-2 border-[#141413] text-[#141413] flex items-center justify-center shrink-0">
@@ -187,8 +187,8 @@ export const ContactSection: React.FC = () => {
             </a>
           </div>
 
-          {/* 4. LinkedIn */}
-          <div className="reveal-on-scroll delay-4 glow-card p-5 sm:p-6 flex flex-col justify-between">
+          {/* 4. LinkedIn (Left -> Right) */}
+          <div className="reveal-on-scroll reveal-left delay-4 glow-card p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#e0f2fe] border-2 border-[#141413] text-[#0077b5] flex items-center justify-center shrink-0">
@@ -220,7 +220,7 @@ export const ContactSection: React.FC = () => {
             </a>
           </div>
 
-        </div>
+        </address>
 
       </div>
     </section>

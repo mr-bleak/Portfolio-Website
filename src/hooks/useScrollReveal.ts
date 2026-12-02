@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
 /**
- * High-performance, 60fps scroll reveal observer.
- * Triggers a cinematic 2-second fade-in animation as elements scroll into the viewport.
- * Uses native IntersectionObserver on both mobile and desktop for zero main-thread blocking.
+ * Coordinates 60fps compositor-accelerated alternating left/right bounce reveals:
+ * - First section (.reveal-hero) triggers cleanly once the page finishes loading.
+ * - Subsequent sections (.reveal-on-scroll) trigger on viewport intersection.
  */
 export function useScrollReveal() {
   useEffect(() => {
@@ -11,12 +11,32 @@ export function useScrollReveal() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Respect user accessibility preference for reduced motion
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+    const revealImmediate = (selector: string) => {
+      document.querySelectorAll(selector).forEach((el) => {
         el.classList.add('is-revealed');
       });
+    };
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      revealImmediate('.reveal-hero, .reveal-on-scroll');
       return;
+    }
+
+    let rafId1 = 0;
+    let rafId2 = 0;
+
+    const triggerHeroLoadAnimation = () => {
+      rafId1 = window.requestAnimationFrame(() => {
+        rafId2 = window.requestAnimationFrame(() => {
+          revealImmediate('.reveal-hero');
+        });
+      });
+    };
+
+    if (document.readyState === 'complete') {
+      triggerHeroLoadAnimation();
+    } else {
+      window.addEventListener('load', triggerHeroLoadAnimation, { once: true });
     }
 
     const observer = new IntersectionObserver(
@@ -30,16 +50,18 @@ export function useScrollReveal() {
       },
       {
         root: null,
-        // Trigger slightly ahead of entry for ultra-smooth entrance without visual lag
-        rootMargin: '0px 0px 40px 0px',
-        threshold: 0.01,
+        rootMargin: '0px 0px -30px 0px',
+        threshold: 0.06,
       }
     );
 
-    const elements = document.querySelectorAll('.reveal-on-scroll');
-    elements.forEach((el) => observer.observe(el));
+    const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+    scrollElements.forEach((el) => observer.observe(el));
 
     return () => {
+      window.removeEventListener('load', triggerHeroLoadAnimation);
+      if (rafId1) window.cancelAnimationFrame(rafId1);
+      if (rafId2) window.cancelAnimationFrame(rafId2);
       observer.disconnect();
     };
   }, []);

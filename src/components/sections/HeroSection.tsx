@@ -10,106 +10,72 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="me"
-      className="relative pt-6 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-24"
+      className="relative min-h-[calc(100svh-4.5rem)] sm:min-h-[calc(100svh-5rem)] flex items-center py-12 sm:py-16 lg:py-20 mb-20 sm:mb-28 lg:mb-36 overflow-x-clip"
       aria-label="Profile and Introduction"
     >
-      <div className="max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
-        {/* ====================================================================
-            MOBILE / TABLET HERO (< lg)
-            ==================================================================== */}
-        <div className="lg:hidden flex flex-col items-start space-y-5">
-
-          {/* Mobile Retro Profile Card */}
-          <div className="reveal-on-scroll delay-1 w-full flex items-center gap-4 p-4 bg-[#fffdf9] border-2 border-[#141413] shadow-[5px_5px_0_#141413]">
-            <div className="relative w-20 h-20 overflow-hidden bg-[#ebe3d5] shrink-0 border-2 border-[#141413]">
-              <picture>
-                <source srcSet="/om-dohe.webp" type="image/webp" />
-                <img
-                  src="/om-dohe.jpg"
-                  alt="Om Dohe — Web Developer"
-                  width={80}
-                  height={80}
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top"
-                />
-              </picture>
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <h1 className="retro-display text-2xl xs:text-3xl font-bold text-[#141413] tracking-tight leading-tight">
-                {contactInfo.fullName}
-              </h1>
-              <p className="text-xs font-mono font-bold text-blue-700 leading-snug mt-1 uppercase tracking-wide">
+          {/* 1. Single Canonical Heading Block (Left -> Right on Load) */}
+          <div className="lg:col-span-7 space-y-2.5 order-1">
+            <div className="reveal-hero reveal-left delay-1 space-y-2">
+              <p className="text-xs sm:text-sm font-mono font-bold text-blue-700 tracking-wider uppercase">
                 {contactInfo.role}
               </p>
-            </div>
-          </div>
-
-          {/* Bio Copy */}
-          <div className="reveal-on-scroll delay-2 space-y-3 bg-[#fffdf9] border-2 border-[#141413] p-4 shadow-[4px_4px_0_#141413] text-[#27272a] text-sm leading-relaxed">
-            {heroBioParagraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
-
-          {/* Mobile Action Buttons */}
-          <div className="reveal-on-scroll delay-3 flex flex-col xs:flex-row items-stretch gap-3 w-full pt-1">
-            <a
-              href="#services"
-              className="cyber-btn flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-blue-700 hover:bg-blue-800 text-white font-mono font-bold uppercase text-xs tracking-wider"
-            >
-              <span>Explore Services</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href={whatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cyber-btn flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-mono font-bold uppercase text-xs tracking-wider"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp Chat</span>
-            </a>
-          </div>
-
-        </div>
-
-        {/* ====================================================================
-            DESKTOP RETRO EDITORIAL HERO (>= lg)
-            ==================================================================== */}
-        <div className="hidden lg:grid grid-cols-12 gap-12 items-center">
-
-          {/* Left Column */}
-          <div className="col-span-7 flex flex-col items-start space-y-6">
-
-            <div className="reveal-on-scroll delay-1 space-y-2">
-              <p className="text-xs font-mono font-bold text-blue-700 tracking-wider uppercase">
-                {contactInfo.role}
-              </p>
-              <h1 className="retro-display text-6xl xl:text-7xl font-bold tracking-tight text-[#141413] leading-[1.05]">
+              <h1 className="retro-display text-4xl xs:text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-[#141413] leading-[1.06]">
                 {contactInfo.fullName}
               </h1>
             </div>
+          </div>
 
-            {/* Bio Framed Paper Card */}
-            <div className="reveal-on-scroll delay-2 space-y-3 max-w-2xl bg-[#fffdf9] border-2 border-[#141413] shadow-[5px_5px_0_#141413] p-6 text-[#27272a] text-base leading-relaxed">
+          {/* 2. Portrait Window Card (Right -> Left on Load) */}
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 flex justify-center lg:justify-end order-2">
+            <div className="reveal-hero reveal-right delay-2 w-full max-w-[320px] sm:max-w-[360px] xl:max-w-[400px] bg-[#fffdf9] border-2 border-[#141413] shadow-[7px_7px_0_#141413] glow-card p-3 sm:p-4">
+              <div className="relative aspect-[3/4] w-full bg-[#ebe3d5] overflow-hidden">
+                <picture>
+                  <source srcSet="/om-dohe.webp" type="image/webp" />
+                  <img
+                    src="/om-dohe.jpg"
+                    alt="Om Dohe — Web Developer"
+                    width={400}
+                    height={533}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </picture>
+              </div>
+
+              <div className="pt-3.5 px-1 pb-1 bg-[#fffdf9]">
+                <h2 className="retro-display text-lg sm:text-xl font-bold text-[#141413] tracking-tight">
+                  {contactInfo.fullName}
+                </h2>
+                <p className="text-xs font-mono text-zinc-700 mt-0.5 uppercase tracking-wide">
+                  {contactInfo.role}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Bio Paper Card (Left -> Right on Load) */}
+          <div className="lg:col-span-7 order-3">
+            <div className="reveal-hero reveal-left delay-3 space-y-3.5 max-w-2xl bg-[#fffdf9] border-2 border-[#141413] shadow-[5px_5px_0_#141413] p-5 sm:p-7 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
               {heroBioParagraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
+          </div>
 
-            {/* Tactile Retro Action Buttons */}
-            <div className="reveal-on-scroll delay-3 pt-2 flex items-center gap-4">
+          {/* 4. Tactile Action Buttons (Right -> Left on Load) */}
+          <div className="lg:col-span-7 order-4">
+            <div className="reveal-hero reveal-right delay-4 flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center gap-3.5 sm:gap-4">
               <a
                 href="#services"
                 className="cyber-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs font-mono font-bold uppercase tracking-wider text-white bg-blue-700 hover:bg-blue-800 interactive-touch"
               >
                 <span>View Services &amp; Audits</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
 
               <a
@@ -122,41 +88,9 @@ export const HeroSection: React.FC = () => {
                 <span>Discuss on WhatsApp</span>
               </a>
             </div>
-
-          </div>
-
-          {/* Right Column: Clean Retro Portrait Card (No horizontal divider lines) */}
-          <div className="reveal-on-scroll delay-2 col-span-5 flex justify-end">
-            <div className="w-full max-w-[360px] xl:max-w-[380px] bg-[#fffdf9] border-2 border-[#141413] shadow-[7px_7px_0_#141413] glow-card p-3">
-              <div className="relative aspect-[3/4] w-full bg-[#ebe3d5] overflow-hidden">
-                <picture>
-                  <source srcSet="/om-dohe.webp" type="image/webp" />
-                  <img
-                    src="/om-dohe.jpg"
-                    alt="Om Dohe — Web Developer"
-                    width={380}
-                    height={506}
-                    fetchPriority="high"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </picture>
-              </div>
-
-              <div className="pt-3 px-1 pb-1 bg-[#fffdf9]">
-                <h2 className="retro-display text-lg font-bold text-[#141413] tracking-tight">
-                  {contactInfo.fullName}
-                </h2>
-                <p className="text-xs font-mono text-zinc-700 mt-0.5">
-                  {contactInfo.role}
-                </p>
-              </div>
-            </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );
