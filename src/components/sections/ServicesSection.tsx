@@ -30,23 +30,23 @@ export const ServicesSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="min-h-[calc(100svh-5rem)] flex flex-col justify-start pt-12 pb-20 sm:pt-[68px] sm:pb-28 lg:pt-[76px] lg:pb-32 mb-20 sm:mb-28 lg:mb-36 relative overflow-x-clip scroll-mt-20"
+      className="lg:min-h-[calc(100svh-5rem)] flex flex-col justify-start pt-10 pb-12 sm:pt-[68px] sm:pb-28 lg:pt-[76px] lg:pb-32 mb-10 sm:mb-24 lg:mb-36 relative overflow-x-clip scroll-mt-16 sm:scroll-mt-20"
       aria-label="Services — Websites, Web Apps, Security Audits and SEO"
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
 
         {/* Section Title (Left -> Right) */}
-        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-10 sm:mb-14">
+        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-7 sm:mb-12 lg:mb-14">
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Services
           </h2>
-          <p className="mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="mt-2.5 sm:mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Custom websites, personal portfolios, and full-stack web applications—alongside Passive Website Security Audits and SEO optimization to keep existing sites fast, visible, and secure.
           </p>
         </div>
 
         {/* 6 Retro Service Cards (Strictly Alternating Right <-> Left Bounce) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-14 lg:mb-16">
           {servicesData.map((service, index) => {
             const IconComponent = serviceIcons[service.id] || Globe;
             const directionClass = index % 2 === 0 ? 'reveal-right' : 'reveal-left';
@@ -56,7 +56,7 @@ export const ServicesSection: React.FC = () => {
               <article
                 key={service.id}
                 tabIndex={0}
-                className={`reveal-on-scroll ${directionClass} ${delayClass} service-card group p-6 sm:p-7 flex flex-col justify-between relative focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600`}
+                className={`reveal-on-scroll ${directionClass} ${delayClass} service-card group p-5 sm:p-7 flex flex-col justify-between relative focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600`}
               >
                 {/* Retro Dark Ink Hover Layer */}
                 <div
@@ -98,7 +98,7 @@ export const ServicesSection: React.FC = () => {
         </div>
 
         {/* Client-Attraction Banner (Right -> Left Bounce) */}
-        <div className="reveal-on-scroll reveal-right delay-2 bg-[#141413] text-[#f4efe6] border-2 border-[#141413] shadow-[7px_7px_0_#2563eb] p-6 sm:p-8 lg:p-10">
+        <div className="reveal-on-scroll reveal-right delay-2 bg-[#141413] text-[#f4efe6] border-2 border-[#141413] shadow-[5px_5px_0_#2563eb] sm:shadow-[7px_7px_0_#2563eb] p-5 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">

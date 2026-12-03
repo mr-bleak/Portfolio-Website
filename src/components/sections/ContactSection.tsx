@@ -46,26 +46,26 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="min-h-[calc(100svh-5rem)] flex flex-col justify-center py-20 sm:py-28 lg:py-32 mb-12 sm:mb-20 relative overflow-x-clip scroll-mt-20"
+      className="lg:min-h-[calc(100svh-5rem)] flex flex-col justify-center py-10 pb-12 sm:py-24 lg:py-32 mb-6 sm:mb-16 lg:mb-20 relative overflow-x-clip scroll-mt-16 sm:scroll-mt-20"
       aria-label="Contact Om Dohe"
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16">
 
         {/* Section Header (Left -> Right) */}
-        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-10 sm:mb-14">
+        <div className="reveal-on-scroll reveal-left delay-1 max-w-3xl mb-7 sm:mb-12 lg:mb-14">
           <h2 className="retro-display text-3xl xs:text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Contact me
           </h2>
-          <p className="mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="mt-2.5 sm:mt-3 text-[#27272a] text-sm sm:text-base lg:text-lg leading-relaxed">
             Available for web development, Passive Website Security Audits, and SEO optimization projects. Reach out directly through your preferred channel.
           </p>
         </div>
 
         {/* Retro 2x2 Direct Contact Grid (Alternating Right <-> Left Bounce) */}
-        <address className="not-italic grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <address className="not-italic grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
 
           {/* 1. WhatsApp (Right -> Left) */}
-          <div className="reveal-on-scroll reveal-right delay-1 glow-card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="reveal-on-scroll reveal-right delay-1 glow-card p-5 sm:p-7 flex flex-col justify-between min-w-0">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-11 h-11 bg-[#dcfce7] border-2 border-[#141413] text-emerald-800 flex items-center justify-center shrink-0">
                 <MessageSquare className="w-5 h-5" />
@@ -90,7 +90,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 2. Email (Left -> Right) */}
-          <div className="reveal-on-scroll reveal-left delay-2 glow-card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="reveal-on-scroll reveal-left delay-2 glow-card p-5 sm:p-7 flex flex-col justify-between min-w-0">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#dbeafe] border-2 border-[#141413] text-blue-800 flex items-center justify-center shrink-0">
@@ -139,7 +139,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 3. Phone (Right -> Left) */}
-          <div className="reveal-on-scroll reveal-right delay-3 glow-card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="reveal-on-scroll reveal-right delay-3 glow-card p-5 sm:p-7 flex flex-col justify-between min-w-0">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#fef3c7] border-2 border-[#141413] text-[#141413] flex items-center justify-center shrink-0">
@@ -188,7 +188,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* 4. LinkedIn (Left -> Right) */}
-          <div className="reveal-on-scroll reveal-left delay-4 glow-card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="reveal-on-scroll reveal-left delay-4 glow-card p-5 sm:p-7 flex flex-col justify-between min-w-0">
             <div>
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-11 h-11 bg-[#e0f2fe] border-2 border-[#141413] text-[#0077b5] flex items-center justify-center shrink-0">

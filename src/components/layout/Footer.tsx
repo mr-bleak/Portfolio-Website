@@ -8,19 +8,19 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#141413] text-[#f4efe6] py-14 sm:py-20 overflow-x-clip">
-      <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16 space-y-10 sm:space-y-12">
+    <footer className="bg-[#141413] text-[#f4efe6] py-10 sm:py-20 overflow-x-clip">
+      <div className="w-full max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 xl:px-16 space-y-8 sm:space-y-12">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-start">
 
           {/* Left: Retro Greeting & Brand Stamp */}
           <div className="lg:col-span-5 space-y-5 reveal-on-scroll reveal-left delay-1">
-            <div className="bg-zinc-900 border-2 border-[#f4efe6] shadow-[6px_6px_0_#2563eb] p-6 sm:p-7 space-y-4">
+            <div className="bg-zinc-900 border-2 border-[#f4efe6] shadow-[4px_4px_0_#2563eb] sm:shadow-[6px_6px_0_#2563eb] p-5 sm:p-7 space-y-4">
               <p className="font-mono font-bold text-xs uppercase tracking-wider text-amber-300">
                 Welcome // Let&apos;s Collaborate
               </p>
 
-              <h2 className="retro-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+              <h2 className="retro-display text-xl xs:text-2xl sm:text-3xl font-bold text-white leading-snug">
                 {footerData.greetingTitle}
               </h2>
 
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
                 {footerData.greetingSubtitle}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-2 flex flex-col xs:flex-row xs:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-2.5">
                   <span className="px-2.5 py-1 bg-blue-600 text-white border-2 border-[#f4efe6] font-mono font-bold text-xs uppercase tracking-wider">
                     {footerData.brandTitle}
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                 <button
                   onClick={scrollToTop}
                   type="button"
-                  className="cyber-btn inline-flex items-center gap-2 px-4 py-2 bg-[#f4efe6] hover:bg-[#fef3c7] border-2 border-[#f4efe6] shadow-[3px_3px_0_#2563eb] text-xs font-mono font-bold uppercase tracking-wider text-[#141413] interactive-touch"
+                  className="cyber-btn inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#f4efe6] hover:bg-[#fef3c7] border-2 border-[#f4efe6] shadow-[3px_3px_0_#2563eb] text-xs font-mono font-bold uppercase tracking-wider text-[#141413] interactive-touch"
                   aria-label="Scroll back to top of the page"
                 >
                   <span>Back to top</span>
